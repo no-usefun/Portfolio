@@ -7,6 +7,7 @@ import Contributions from "./components/sections/Contributions";
 import OtherProjects from "./components/sections/OtherProjects";
 import Footer from "./components/layout/Footer";
 import Header from "./components/layout/Header";
+import ScrollPath from "./components/sections/ScrollPath";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Header />
       </header>
       <main>
+        <ScrollPath />
         <Hero />
         <About />
         <FeaturedProject />
