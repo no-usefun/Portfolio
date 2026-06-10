@@ -53,7 +53,7 @@ function Contact() {
                   active:scale-[0.97]"
               >
                 <MdEmail size={15} />
-                Send Email
+                Connect with me
               </a>
             </div>
 
