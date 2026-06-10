@@ -12,7 +12,7 @@ function Experience() {
       role: "Advanced Software Engineering",
       company: "Walmart USA (Forage)",
       type: "Virtual Experience Program",
-      duration: "April 2026",
+      duration: "June 2026",
       points: [
         "Completed advanced software engineering tasks focused on data structures and system design",
         "Implemented a custom heap data structure in Java and optimized its performance",
