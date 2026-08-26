@@ -16,22 +16,44 @@ type ApiResponse = {
 export default function CodeChefCard() {
   const [data, setData] = useState<CodeChefData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+
+  const fallbackData: CodeChefData = {
+    rating: 1322,
+    stars: "1",
+    totalSolved: 400,
+    totalContest: 12,
+  };
 
   useEffect(() => {
+    const cached = localStorage.getItem("codechefData");
+
+    if (cached) {
+      try {
+        setData(JSON.parse(cached));
+        setLoading(false);
+      } catch {
+        localStorage.removeItem("codechefData");
+      }
+    }
+
     fetch("https://cp-stats-api.onrender.com/api/codechef/no_usefun")
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error("API failed");
+        return res.json();
+      })
       .then((res: ApiResponse) => {
         setData(res.data);
+
+        localStorage.setItem("codechefData", JSON.stringify(res.data));
+
         setLoading(false);
       })
       .catch(() => {
-        setError(true);
-        setLoading(false);
+        setData((current) => current ?? fallbackData);
       });
   }, []);
 
-  if (loading) {
+  if (loading && !data) {
     return (
       <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 text-neutral-400 h-full">
         Loading CodeChef stats...
@@ -39,10 +61,10 @@ export default function CodeChefCard() {
     );
   }
 
-  if (error || !data) {
+  if (!data) {
     return (
       <div className="bg-neutral-900 border border-red-800 rounded-2xl p-5 text-red-400 h-full">
-        Failed to load CodeChef stats
+        CodeChef stats unavailable
       </div>
     );
   }

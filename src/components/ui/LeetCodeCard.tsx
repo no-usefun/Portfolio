@@ -31,18 +31,73 @@ type ApiResponse = {
 export default function LeetCodeCard() {
   const [data, setData] = useState<LeetCodeData | null>(null);
   const [hovered, setHovered] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  const fallbackData: LeetCodeData = {
+    total: {
+      solved: 398,
+      total: 4033,
+    },
+    difficulty: {
+      easy: {
+        solved: 132,
+        total: 961,
+      },
+      medium: {
+        solved: 220,
+        total: 2105,
+      },
+      hard: {
+        solved: 46,
+        total: 967,
+      },
+    },
+    stats: {
+      totalSubmissions: 1159,
+      acceptedSubmissions: 0, // replace with your actual value
+      acceptanceRate: "71.96%", // replace with your actual value
+    },
+  };
 
   useEffect(() => {
+    const cached = localStorage.getItem("leetcodeData");
+
+    if (cached) {
+      try {
+        setData(JSON.parse(cached));
+        setLoading(false);
+      } catch {
+        localStorage.removeItem("leetcodeData");
+      }
+    }
+
     fetch("https://cp-stats-api.onrender.com/api/leetcode/Harsh636_")
-      .then((res) => res.json())
-      .then((res: ApiResponse) => setData(res.data))
-      .catch(() => setData(null));
+      .then((res) => {
+        if (!res.ok) throw new Error("API failed");
+        return res.json();
+      })
+      .then((res: ApiResponse) => {
+        setData(res.data);
+        localStorage.setItem("leetcodeData", JSON.stringify(res.data));
+        setLoading(false);
+      })
+      .catch(() => {
+        setData((current) => current ?? fallbackData);
+      });
   }, []);
+
+  if (loading && !data) {
+    return (
+      <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 text-neutral-400 h-full">
+        Loading LeetCode stats...
+      </div>
+    );
+  }
 
   if (!data) {
     return (
-      <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 h-full text-neutral-400">
-        Loading...
+      <div className="bg-neutral-900 border border-red-800 rounded-2xl p-5 text-red-400 h-full">
+        LeetCode stats unavailable
       </div>
     );
   }
