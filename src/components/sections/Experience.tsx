@@ -12,7 +12,7 @@ function Experience() {
       role: "Advanced Software Engineering",
       company: "Walmart USA (Forage)",
       type: "Virtual Experience Program",
-      duration: "June 2026",
+      duration: "August 2026",
       points: [
         "Completed advanced software engineering tasks focused on data structures and system design",
         "Implemented a custom heap data structure in Java and optimized its performance",
@@ -54,11 +54,7 @@ function Experience() {
   };
 
   return (
-    <SectionContainer
-      id="experience"
-      className="bg-neutral-950"
-      title="Experience"
-    >
+    <SectionContainer id="experience" title="Experience">
       <motion.div
         ref={ref}
         variants={container}

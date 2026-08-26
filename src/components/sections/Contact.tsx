@@ -22,7 +22,7 @@ function Contact() {
     <>
       <SectionContainer
         id="contact"
-        className="bg-neutral-950 min-h-[60vh] flex items-center"
+        className="min-h-[60vh] flex items-center"
         title="Contact"
       >
         <div className="w-full max-w-4xl mx-auto mt-12 rounded-2xl bg-gradient-to-br from-neutral-900 to-neutral-950 border border-neutral-800 overflow-hidden relative">

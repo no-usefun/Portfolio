@@ -1,6 +1,6 @@
 export default function Header() {
   return (
-    <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-neutral-950/70 border-b border-neutral-800">
+    <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-md border-b border-neutral-800">
       <div className="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
         {/* Brand */}
         <a

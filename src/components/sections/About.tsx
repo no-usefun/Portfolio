@@ -34,14 +34,13 @@ export const skills = [
   { icon: SiGithub, name: "GitHub" },
 ];
 
-// Triple-duplicate for seamless loop
 const scrollingSkills = [...skills, ...skills, ...skills];
 
 const container = {
   hidden: {},
   show: {
     transition: {
-      staggerChildren: 0.1, // each <p> staggers in 100ms apart
+      staggerChildren: 0.1,
       delayChildren: 0.2,
     },
   },
@@ -56,11 +55,10 @@ function About() {
   return (
     <SectionContainer id="about" title="About">
       <div className="flex flex-col items-center gap-6 mt-6">
-        {/* About Card — fixed y bug, added stagger container */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }} // ✅ was y:-50 before (bug)
-          viewport={{ once: true, amount: 0.2 }} // ✅ fires once, not on every scroll
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="bg-neutral-900 border border-blue-500/20 rounded-2xl p-10 max-w-4xl w-full
             shadow-[0_0_40px_rgba(59,130,246,0.12)]"
@@ -75,7 +73,6 @@ function About() {
             Software Engineer • Problem Solver • System Thinker
           </motion.h2>
 
-          {/* ✅ stagger container — now paragraphs actually cascade */}
           <motion.div
             variants={container}
             initial="hidden"
@@ -84,32 +81,42 @@ function About() {
             className="space-y-4 text-neutral-300 leading-relaxed text-justify"
           >
             <motion.p variants={item}>
-              Computer Science undergraduate at VIT-AP (CGPA: 9.35), focused on
-              building efficient and scalable software systems.
+              Computer Science undergraduate at VIT-AP with a{" "}
+              <span className="text-blue-400">9.37 CGPA</span>, focused on
+              building scalable and efficient software systems with a strong
+              foundation in Data Structures, Algorithms, and Object-Oriented
+              Programming.
             </motion.p>
 
             <motion.p variants={item}>
               Strong foundation in{" "}
               <span className="text-blue-400">
-                Data Structures & Algorithms
+                Java, Spring Boot, REST APIs, SQL, and backend system design
               </span>
-              , Object-Oriented Programming, and backend system design.
+              , with experience developing full-stack applications and designing
+              structured, maintainable backend services.
             </motion.p>
 
             <motion.p variants={item}>
-              Developed a DSA-based Data Structure Visualizer to demonstrate
-              linked list operations and algorithmic workflows interactively.
+              Built full-stack applications including a{" "}
+              <span className="text-blue-400">DSA Algorithm Visualizer</span>{" "}
+              using React and Spring Boot, and an online quiz platform using
+              React, Spring Boot, and MySQL with features such as timed
+              assessments, automatic scoring, and QR-based access.
             </motion.p>
 
             <motion.p variants={item}>
-              Built an AI-based Plagiarism & Text Detection system using TF-IDF,
-              cosine similarity, and BERT embeddings with full preprocessing and
-              evaluation pipelines.
+              Oracle Certified Java SE 21 Developer Professional with a strong
+              interest in{" "}
+              <span className="text-blue-400">
+                backend engineering, system design, databases, and problem
+                solving
+              </span>
+              .
             </motion.p>
           </motion.div>
         </motion.div>
 
-        {/* Skills marquee — responsive width fix */}
         <div className="w-full max-w-4xl overflow-hidden border border-neutral-800 rounded-full bg-neutral-950">
           <div
             className="flex gap-3 px-3 w-max"
@@ -124,7 +131,6 @@ function About() {
         </div>
       </div>
 
-      {/* Scoped keyframe — no extra CSS file needed */}
       <style>{`
         @keyframes marquee {
           0%   { transform: translateX(0); }

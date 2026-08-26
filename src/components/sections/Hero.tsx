@@ -4,22 +4,15 @@ import profile from "../../assets/profile.png";
 import ScrambleText from "../ui/ScrambledText";
 
 export default function Hero() {
-  const openResume = () =>
-    window.open(
-      "https://drive.google.com/file/d/1TknPfHJ-_HcuhUMT66Lm5Xff-pByomjT/view?usp=sharing",
-      "_blank",
-    );
+  const openResume = () => window.open("https://shorturl.at/XYaKW", "_blank");
   const openGitHub = () =>
     window.open("https://github.com/no-usefun", "_blank");
   const openLinkedIn = () =>
     window.open("https://www.linkedin.com/in/no-usefun", "_blank");
 
   return (
-    <SectionContainer
-      id="hero"
-      className="bg-neutral-950 snap text-white mt-12 pt-30"
-    >
-      <div className="relative mt-12 max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center px-6">
+    <SectionContainer id="hero" className="snap text-white mt-15 pt-20">
+      <div className="relative mt-10 max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center px-6">
         {/* LEFT CONTENT */}
         <div>
           <ScrambleText text="Harsh Agarwal" />
@@ -32,8 +25,10 @@ export default function Hero() {
             Focused on building efficient software with strong foundations in
             data structures, algorithms, and backend development.
           </p>
-          <p className="mt-2 text-neutral-400 leading-relaxed max-w-xl">
-            250+ DSA problems solved • 5+ projects built
+
+          <p className="mt-2 text-neutral-200 leading-relaxed max-w-xl">
+            Oracle Certified Professional
+            <p className="text-blue-300 max-w-l">Java SE 21 Developer</p>
           </p>
 
           <div className="mt-8 flex gap-4">
