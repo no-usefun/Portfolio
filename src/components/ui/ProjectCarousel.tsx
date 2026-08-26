@@ -15,7 +15,7 @@ export default function ProjectCarousel({ images }: ProjectCarousel) {
   }, [images.length]);
 
   return (
-    <div className="flex mx-auto relative w-[70%] h-auto overflow-hidden rounded-2xl justify-center border border-blue-800">
+    <div className="flex mx-auto relative w-[70%] h-auto overflow-hidden rounded-xl justify-center border border-blue-800">
       {/* IMAGE TRACK */}
 
       <div

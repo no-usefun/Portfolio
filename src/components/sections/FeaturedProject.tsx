@@ -74,44 +74,39 @@ type Project = {
 };
 
 export default function FeaturedProjects() {
-  const [activeProject, setActiveProject] = useState<Project | null>(null);
-
-  const isExpanded = !!activeProject;
+  const [activeProject, setActiveProject] = useState<Project>(
+    featuredProjects[0],
+  );
 
   return (
     <SectionContainer id="featured-projects" title="Featured Projects">
       <div className="w-full max-w-7xl mx-auto items-center">
         <motion.div
           layout
-          className={`grid ${isExpanded ? "md:grid-cols-[auto_1fr]" : "grid-cols-1"} gap-10 items-start`}
+          className={`grid md:grid-cols-[auto_1fr] gap-10 items-start`}
         >
           {/* LEFT SIDE */}
           <div className="w-fit max-w-4xl mx-auto">
             <motion.div
               layout
-              className={`flex flex-col gap-8 ${isExpanded ? "items-start" : "items-center"}`}
+              className={`flex flex-col gap-8 w-[350px] h-[150px]items-start`}
             >
               {featuredProjects.map((project) => {
-                const isActive = activeProject?.id === project.id;
+                const isActive = activeProject.id === project.id;
 
                 return (
                   <motion.div
                     key={project.id}
                     layout
                     onClick={() => setActiveProject(project)}
-                    transition={{ type: "spring", stiffness: 220, damping: 26 }}
-                    animate={{
-                      maxWidth: isExpanded ? 330 : 700,
-                      minWidth: isExpanded ? 350 : "100%",
-                    }}
-                    className={`group relative cursor-pointer rounded-xl border border-neutral-800 
-                  bg-gradient-to-r from-neutral-900 to-neutral-800 
-                  p-6 shadow-lg shadow-black/30 overflow-hidden 
-                  ${
-                    isActive
-                      ? "border-blue-400 text-white"
-                      : "hover:border-blue-400 hover:shadow-blue-500/10 opacity-80"
-                  }`}
+                    className={`group relative cursor-pointer rounded-xl border
+                                bg-gradient-to-r from-neutral-900 to-neutral-800
+                                p-6 shadow-lg shadow-black/30 overflow-hidden transition-all duration-300
+                                ${
+                                  isActive
+                                    ? "border-blue-400 bg-gradient-to-r from-blue-950/40 to-neutral-800 shadow-lg shadow-blue-500/20 opacity-100"
+                                    : "border-neutral-800 opacity-70 hover:border-blue-400 hover:opacity-100"
+                                }`}
                   >
                     <h3 className="text-xl font-semibold mb-2 whitespace-nowrap overflow-hidden text-ellipsis">
                       {project.title}
@@ -131,21 +126,6 @@ export default function FeaturedProjects() {
                         </span>
                       ))}
                     </div>
-                    {!activeProject && (
-                      <div className="absolute bottom-3 right-3 pointer-events-none">
-                        <span
-                          className="pointer-events-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-md
-      bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-medium
-      transition-all duration-200 shadow-[0_0_8px_rgba(59,130,246,0.12)]
-      group-hover:bg-blue-500/20 group-hover:border-blue-400 group-hover:text-blue-300"
-                        >
-                          Explore
-                          <span className="transition-transform duration-200 group-hover:translate-x-1">
-                            →
-                          </span>
-                        </span>
-                      </div>
-                    )}
                   </motion.div>
                 );
               })}
@@ -155,21 +135,12 @@ export default function FeaturedProjects() {
           {/* RIGHT PANEL */}
           <motion.div
             layout
-            animate={{ opacity: isExpanded ? 1 : 0 }}
-            className="border border-neutral-800 rounded-xl bg-neutral-900 p-6 max-h-[500px] overflow-y-auto hide-scrollbar"
+            className="border border-neutral-800 rounded-xl bg-neutral-900 p-6 h-[450px] overflow-y-auto custom-scrollbar"
           >
             <AnimatePresence mode="wait">
-              {activeProject && (
-                <motion.div
-                  key={activeProject.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.5, ease: "easeIn" }}
-                >
-                  <FeaturedProjectCard project={activeProject} />
-                </motion.div>
-              )}
+              <motion.div key={activeProject.id}>
+                <FeaturedProjectCard project={activeProject} />
+              </motion.div>
             </AnimatePresence>
           </motion.div>
         </motion.div>
