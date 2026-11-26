@@ -1,73 +1,113 @@
-# React + TypeScript + Vite
+# Harsh Agarwal — Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio website showcasing my software engineering background, selected projects, technical skills, and experience.
 
-Currently, two official plugins are available:
+**Live portfolio:** [no-usefun.github.io/Portfolio](https://no-usefun.github.io/Portfolio/)  
+**GitHub:** [no-usefun](https://github.com/no-usefun) · **LinkedIn:** [Harsh Agarwal](https://www.linkedin.com/in/no-usefun/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## About
 
-## React Compiler
+I am a Computer Science undergraduate at VIT-AP University with a 9.37 CGPA and an interest in backend engineering, problem solving, and building practical full-stack applications.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+I am an Oracle Certified Professional — Java SE 21 Developer. My work focuses on Java, Spring Boot, REST APIs, databases, React, and TypeScript.
 
-## Expanding the ESLint configuration
+## What's inside
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Introduction:** developer profile, resume link, GitHub, and LinkedIn.
+- **About:** background, engineering interests, and technical skills.
+- **Experience:** technology virtual experience programs completed through Forage.
+- **Featured projects:** detailed project summaries, implementation approaches, technology stacks, screenshots, source links, and demos.
+- **Additional projects:** a wider selection of development and machine-learning work.
+- **GitHub activity:** contribution activity and coding-platform statistics.
+- **Contact:** email and professional profiles.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Featured projects
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Full Stack Algorithm Visualizer
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+An interactive algorithm-learning platform with a React and TypeScript frontend and a Java/Spring Boot backend. It visualizes algorithm execution step by step and synchronizes execution state with code highlighting.
+
+- **Stack:** React, TypeScript, Spring Boot, Java, Tailwind CSS
+- **Repository:** [DATA-VISUALIZER](https://github.com/no-usefun/DATA-VISUALIZER)
+- **Demo:** [Open application](https://data-visualizer-kappa.vercel.app/)
+
+### AI Plagiarism Checker & AI Text Detector
+
+A document-analysis application that uses text processing, similarity analysis, and machine-learning classification to assess document originality and identify potentially AI-generated text.
+
+- **Stack:** Python, Flask, LightGBM, HTML, CSS, JavaScript
+- **Repository:** [AI_plagarism_Checker](https://github.com/no-usefun/AI_plagarism_Checker)
+- **Demo:** [Open application](https://ai-plagarism-checker-3jzr.onrender.com/)
+
+Other projects displayed on the website include a crop recommendation system, competitive-programming statistics API, task manager, and Python mini-games.
+
+## Tech stack
+
+| Area | Technologies |
+| --- | --- |
+| Languages | Java, Python, JavaScript, TypeScript |
+| Frontend | React, HTML, CSS, Tailwind CSS |
+| Backend | Spring Boot, REST APIs |
+| Data | MySQL, SQL |
+| Tools | Git, GitHub, Vite |
+| UI / animation | Framer Motion, GSAP, React Icons |
+
+## Run locally
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Setup
+
+```bash
+git clone https://github.com/no-usefun/Portfolio.git
+cd Portfolio
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Vite prints the local development URL after the server starts.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Production build
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+npm run preview
 ```
+
+### Deploy
+
+The repository includes a `gh-pages` deployment script:
+
+```bash
+npm run deploy
+```
+
+The deployment target and repository Pages settings should remain aligned with the configured GitHub Pages URL.
+
+## Project structure
+
+```text
+src/
+├── assets/                  # Profile and local assets
+├── components/
+│   ├── layout/              # Header and footer
+│   ├── sections/            # Hero, about, experience, projects, contact
+│   └── ui/                  # Reusable cards, buttons and animations
+├── App.tsx
+└── main.tsx
+public/
+└── projects/                # Project preview images
+```
+
+## Contact
+
+- **GitHub:** https://github.com/no-usefun
+- **LinkedIn:** https://www.linkedin.com/in/no-usefun/
+- **Email:** itsharsh636+contact@gmail.com
+
+---
+
+Built with React, TypeScript, Vite, and a focus on clear presentation of engineering work.
