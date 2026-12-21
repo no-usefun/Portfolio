@@ -90,3 +90,33 @@ body {
 [data-thread-stitch] .skills-stitch-line { position:absolute; z-index:4; top:11px; left:calc(50% - 19px); width:40px; height:4px; border-radius:4px; background:#76aaff; transform-origin:left; transform:scaleX(var(--stitch-progress)); pointer-events:none; }
 .project-selector:nth-child(4) { border-left-color:#34d399; }
 .project-selector:nth-child(5) { border-left-color:#f59e0b; }
+
+/* Spaceship architecture: decorative hull behind readable content. */
+.ship-deck { position:relative; isolation:isolate; --deck-accent:#76aaff; padding-inline:clamp(24px,5vw,84px); }
+.ship-deck[data-deck="CREW"] { --deck-accent:#a5b4fc; }
+.ship-deck[data-deck="ENG"] { --deck-accent:#fbbf24; }
+.ship-deck[data-deck="R&D"] { --deck-accent:#5eead4; }
+.ship-deck[data-deck="OPS"] { --deck-accent:#93c5fd; }
+.ship-deck[data-deck="LOG"] { --deck-accent:#c4b5fd; }
+.ship-deck[data-deck="TEL"] { --deck-accent:#86efac; }
+.ship-deck[data-deck="COM"] { --deck-accent:#67e8f9; }
+.ship-hull { position:absolute; inset:8px clamp(5px,2vw,32px); z-index:-1; pointer-events:none; border-inline:2px solid #344155; }
+.ship-rib { position:absolute; top:0; bottom:0; width:clamp(8px,2vw,28px); background:#141d2b; border:1px solid #344155; }
+.ship-rib-left { left:0; } .ship-rib-right { right:0; }
+.ship-rib::after { content:""; position:absolute; inset:12px 3px; border-inline:1px dashed #52647d; }
+.ship-bulkhead { position:absolute; left:0; right:0; height:14px; background:#1c2635; border-block:1px solid #46566e; clip-path:polygon(0 0,100% 0,98% 100%,2% 100%); }
+.ship-bulkhead-top { top:0; } .ship-bulkhead-bottom { bottom:0; transform:rotate(180deg); }
+.ship-deck-label { position:relative; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; color:var(--deck-accent); font:600 11px/1.4 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.12em; margin-bottom:18px; }
+.ship-deck-label span:first-child { padding:4px 8px; border:1px solid #52647d; background:#141d2b; }
+.ship-status-dot { width:6px; height:6px; border-radius:50%; background:var(--deck-accent); }
+.ship-deck .orbit-card-group { max-width:1400px; }
+.ship-deck .orbit-card-group .rounded-xl,.ship-deck .orbit-card-group .rounded-2xl { border-color:#344155; }
+.ship-deck[data-deck="ENG"] .project-detail { border-top:3px solid var(--deck-accent); }
+.ship-deck[data-deck="R&D"] .orbit-card-group .rounded-lg { border-top:2px solid var(--deck-accent); }
+.ship-deck[data-deck="LOG"] article { border-top-color:var(--deck-accent); }
+.ship-deck[data-deck="NAV"] .ship-hull { border:2px solid #52647d; border-radius:48% 48% 8px 8px / 15% 15% 8px 8px; }
+.cockpit-console { padding:clamp(14px,3vw,36px); border:1px solid #344155; border-radius:24px 24px 8px 8px; background:#101722; }
+.cockpit-readout { color:#93c5fd; font:600 11px/1.4 ui-monospace,monospace; letter-spacing:.12em; margin-bottom:12px; }
+.cockpit-porthole { outline:2px dashed #52647d; outline-offset:8px; }
+.ship-deck[data-deck="COM"] .ship-hull { border-radius:0 0 45% 45% / 0 0 10% 10%; }
+@media(max-width:767px){.ship-deck {padding-inline:24px}.ship-hull{inset-inline:4px}.ship-rib{width:7px}.ship-deck-label{font-size:10px;letter-spacing:.06em}.cockpit-porthole{outline-offset:4px}}

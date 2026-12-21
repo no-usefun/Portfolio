@@ -12,9 +12,10 @@ export default function Hero() {
 
   return (
     <SectionContainer id="hero" className="text-white">
-      <div className="relative max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-8 md:gap-16 items-center px-0">
+      <div className="cockpit-console relative max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-8 md:gap-16 items-center px-0">
         {/* LEFT CONTENT */}
         <div>
+          <div className="cockpit-readout" aria-hidden="true">CREW PROFILE / COMMAND CONSOLE</div>
           <ScrambleText text="Harsh Agarwal" />
 
           <h2 className="mt-4 text-xl md:text-2xl text-blue-400 font-semibold">
@@ -53,7 +54,7 @@ export default function Hero() {
           <div id="orbit-origin" className="relative w-full max-w-[440px] aspect-square">
             
             {/* circle background */}
-            <div className="absolute inset-0 rounded-full bg-neutral-950 border-4 border-white overflow-hidden flex items-center justify-center">
+            <div className="cockpit-porthole absolute inset-0 rounded-full bg-neutral-950 border-4 border-slate-500 overflow-hidden flex items-center justify-center">
               <img
                 src={profile}
                 alt="Harsh"
