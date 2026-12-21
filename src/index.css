@@ -43,7 +43,14 @@ body {
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 
 /* Matte surfaces: no frosted glass or decorative glow. */
-#root { background: #0a0a0a; }
+#root { background: #080b14; }
 #root [class*="backdrop-blur"] { backdrop-filter: none; }
 #root [class*="shadow-"] { box-shadow: none; }
 #root [class*="bg-gradient"] { background-image: none; background-color: #171717; }
+
+.space-stars { background-image: radial-gradient(1px 1px at 23px 31px,#a7c4ff 98%,transparent), radial-gradient(1px 1px at 91px 107px,#fff 98%,transparent), radial-gradient(1.5px 1.5px at 151px 53px,#7899cc 98%,transparent); background-size: 173px 157px, 239px 211px, 317px 283px; }
+.space-stars-far { background-image: radial-gradient(1px 1px at 49px 83px,#8393b5 98%,transparent), radial-gradient(1px 1px at 129px 19px,#c0d4ff 98%,transparent); background-size: 193px 227px, 307px 191px; animation: star-drift 100s linear infinite; }
+@keyframes star-drift { to { background-position: 193px 227px, 307px 191px; } }
+.orbit-dash { animation: orbit-flow 18s linear infinite; }
+@keyframes orbit-flow { to { stroke-dashoffset: -180; } }
+@media (prefers-reduced-motion: reduce) { .space-stars-far,.orbit-dash { animation: none !important; } }

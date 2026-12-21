@@ -9,12 +9,12 @@ function Experience() {
   const experiences = [
     {
       id: "axxela",
-      role: "Incoming Intern",
+      role: "Incoming Intern — Trading & Market Analysis",
       company: "Axxela",
       type: "Upcoming Internship",
       duration: "January 2027 (expected)",
-      points: ["Scheduled to join the Kolkata office on 11 January 2027."],
-      tech: [],
+      points: ["Scheduled to join the Kolkata office on 11 January 2027.", "Role scope: execution of commodities and fixed-income trades in international markets.", "Risk management, market structure and quantitative analysis across asset classes.", "Research and development of trading strategies and algorithms; technical and fundamental market analysis."],
+      tech: ["Derivatives", "Risk Management", "Quantitative Analysis", "Trading Strategies"],
     },
     {
       id: "forage",

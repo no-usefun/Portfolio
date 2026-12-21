@@ -50,7 +50,7 @@ export default function Hero() {
 
         {/* RIGHT IMAGE */}
         <div className="flex justify-center items-center">
-          <div className="relative w-full max-w-[440px] aspect-square">
+          <div id="orbit-origin" className="relative w-full max-w-[440px] aspect-square">
             
             {/* circle background */}
             <div className="absolute inset-0 rounded-full bg-neutral-950 border-4 border-white overflow-hidden flex items-center justify-center">
