@@ -165,18 +165,3 @@ export default function FeaturedProjects() {
     </SectionContainer>
   );
 }
-
-/* Distinct matte card accents and stitched skills strip. */
-.project-selector { padding-left: 28px; border-left-width: 2px; }
-.project-selector:nth-child(1) { border-left-color: #38bdf8; }
-.project-selector:nth-child(2) { border-left-color: #818cf8; }
-.project-selector:nth-child(3) { border-left-color: #c084fc; }
-.project-detail { border-top: 2px solid #475569; }
-[data-thread-stitch] { position:relative; padding-top:12px; }
-[data-thread-stitch]::before,[data-thread-stitch]::after { content:""; position:absolute; z-index:3; top:5px; width:13px; height:13px; border:2px solid #7185a5; border-radius:50%; background:#080b14; pointer-events:none; }
-[data-thread-stitch]::before { left:calc(50% - 26px); }
-[data-thread-stitch]::after { left:calc(50% + 14px); }
-#about .threaded-card { border-top-color:#475569; }
-#experience article,#experience .rounded-xl { border-top:2px solid #64748b; }
-#blog article { border-top:2px solid #60a5fa; }
-#contact .rounded-2xl { border-top:2px solid #38bdf8; }
