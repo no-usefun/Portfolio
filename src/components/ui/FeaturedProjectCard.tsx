@@ -27,7 +27,7 @@ export default function FeaturedProjectCard({ project }: { project: Project }) {
     >
       {/* IMAGE */}
 
-      <ProjectCarousel images={project.image} />
+      <ProjectCarousel images={project.image} title={project.title} />
 
       {/* TITLE */}
 
@@ -90,7 +90,7 @@ export default function FeaturedProjectCard({ project }: { project: Project }) {
       <div className="flex gap-6 pt-2">
         <a
           href={project.github}
-          target="_blank"
+          target="_blank" rel="noopener noreferrer"
           className="text-blue-400 hover:underline"
         >
           GitHub
@@ -98,7 +98,7 @@ export default function FeaturedProjectCard({ project }: { project: Project }) {
 
         <a
           href={project.demo}
-          target="_blank"
+          target="_blank" rel="noopener noreferrer"
           className="text-blue-400 hover:underline"
         >
           Live Demo

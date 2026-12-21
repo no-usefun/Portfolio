@@ -86,20 +86,22 @@ export default function FeaturedProjects() {
           className={`grid md:grid-cols-[auto_1fr] gap-10 items-start`}
         >
           {/* LEFT SIDE */}
-          <div className="w-fit max-w-4xl mx-auto">
+          <div className="w-full max-w-4xl mx-auto">
             <motion.div
               layout
-              className={`flex flex-col gap-8 w-[350px] h-[150px]items-start`}
+              className={`flex flex-col gap-8 w-full md:w-[300px] items-stretch`}
             >
               {featuredProjects.map((project) => {
                 const isActive = activeProject.id === project.id;
 
                 return (
-                  <motion.div
+                  <motion.button
+                    type="button"
+                    aria-pressed={isActive}
                     key={project.id}
                     layout
                     onClick={() => setActiveProject(project)}
-                    className={`group relative cursor-pointer rounded-xl border
+                    className={`group relative text-left cursor-pointer rounded-xl border
                                 bg-gradient-to-r from-neutral-900 to-neutral-800
                                 p-6 shadow-lg shadow-black/30 overflow-hidden transition-all duration-300
                                 ${
@@ -108,7 +110,7 @@ export default function FeaturedProjects() {
                                     : "border-neutral-800 opacity-70 hover:border-blue-400 hover:opacity-100"
                                 }`}
                   >
-                    <h3 className="text-xl font-semibold mb-2 whitespace-nowrap overflow-hidden text-ellipsis">
+                    <h3 className="text-xl font-semibold mb-2 break-words">
                       {project.title}
                     </h3>
 
@@ -126,7 +128,7 @@ export default function FeaturedProjects() {
                         </span>
                       ))}
                     </div>
-                  </motion.div>
+                  </motion.button>
                 );
               })}
             </motion.div>
@@ -135,7 +137,7 @@ export default function FeaturedProjects() {
           {/* RIGHT PANEL */}
           <motion.div
             layout
-            className="border border-neutral-800 rounded-xl bg-neutral-900 p-6 h-[450px] overflow-y-auto custom-scrollbar"
+            className="border border-neutral-800 rounded-xl bg-neutral-900 p-6 min-w-0"
           >
             <AnimatePresence mode="wait">
               <motion.div key={activeProject.id}>

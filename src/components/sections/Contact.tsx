@@ -31,17 +31,15 @@ function Contact() {
 
           <div className="grid md:grid-cols-[1fr_1px_1fr]">
             {/* LEFT */}
-            <div className="p-10">
+            <div className="p-5 md:p-10">
               {/* Availability badge */}
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs uppercase tracking-widest font-medium mb-5">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-400 shadow-[0_0_6px_#4ade80]" />
-                Available for work
+                Connect with me
               </span>
 
               <p className="text-neutral-400 text-sm leading-relaxed mb-8">
-                I'm currently open to freelance work and collaboration
-                opportunities. If you'd like to work together or have any
-                questions, feel free to reach out.
+                Interested in software engineering, backend development and technical collaboration. Reach out to discuss opportunities or my projects.
               </p>
 
               <a
@@ -61,13 +59,13 @@ function Contact() {
             <div className="hidden md:block bg-neutral-800" />
 
             {/* RIGHT */}
-            <div className="p-10 flex flex-col justify-center gap-6">
+            <div className="p-5 md:p-10 flex flex-col justify-center gap-6">
               {/* Email row */}
               <div>
                 <p className="text-[10px] text-neutral-500 uppercase tracking-[0.12em] font-medium mb-1.5">
                   Email
                 </p>
-                <p className="text-sm text-neutral-300">
+                <p className="text-sm text-neutral-300 break-all">
                   itsharsh636+contact@gmail.com
                 </p>
               </div>

@@ -60,7 +60,7 @@ function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="bg-neutral-900 border border-blue-500/20 rounded-2xl p-10 max-w-4xl w-full
+          className="bg-neutral-900 border border-blue-500/20 rounded-2xl p-5 md:p-10 max-w-4xl w-full
             shadow-[0_0_40px_rgba(59,130,246,0.12)]"
         >
           <motion.h2
@@ -78,7 +78,7 @@ function About() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
-            className="space-y-4 text-neutral-300 leading-relaxed text-justify"
+            className="space-y-4 text-neutral-300 leading-relaxed text-left"
           >
             <motion.p variants={item}>
               Computer Science undergraduate at VIT-AP with a{" "}

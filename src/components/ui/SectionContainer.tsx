@@ -18,12 +18,12 @@ export default function SectionContainer({
   return (
     <section
       id={id}
-      className={`h-[calc(100vh)] flex flex-col items-center justify-start scroll-mt-20 px-6 ${className}`}
+      className={`min-h-0 py-12 md:py-20 flex flex-col items-center justify-start scroll-mt-20 px-6 ${className}`}
     >
       {/* Title Block */}
 
       {title && (
-        <div className="flex flex-col items-center gap-4 mb-12">
+        <div className="flex flex-col items-center gap-4 mb-8 md:mb-12">
           <motion.h2
             initial={{ opacity: 0, y: -60 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -37,10 +37,10 @@ export default function SectionContainer({
           {showDivider && (
             <motion.div
               initial={{ width: 0 }}
-              whileInView={{ width: 400 }}
+              whileInView={{ width: "100%" }}
               transition={{ duration: 0.7 }}
               viewport={{ once: true, amount: 0.3 }}
-              className="h-[3px] bg-blue-500"
+              className="h-[3px] max-w-[min(400px,75vw)] bg-blue-500"
             />
           )}
         </div>

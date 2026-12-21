@@ -1,32 +1,5 @@
 @import "tailwindcss";
 
-/* Hide vertical scrollbar globally */
-html,
-body {
-  scrollbar-width: none;
-  /* Firefox */
-  -ms-overflow-style: none;
-  /* IE/Edge */
-}
-
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none;
-  /* Chrome, Safari */
-}
-
-/* Hide scrollbar but keep scrolling */
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  /* IE & Edge */
-  scrollbar-width: none;
-  /* Firefox */
-}
-
 @keyframes skills-scroll {
   0% {
     transform: translateX(0);
@@ -66,3 +39,5 @@ body {
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #60a5fa;
 }
+:focus-visible { outline: 2px solid #60a5fa; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }

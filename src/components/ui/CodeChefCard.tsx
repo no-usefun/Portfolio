@@ -16,6 +16,7 @@ type ApiResponse = {
 export default function CodeChefCard() {
   const [data, setData] = useState<CodeChefData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [stale, setStale] = useState(false);
 
   const fallbackData: CodeChefData = {
     rating: 1322,
@@ -30,6 +31,7 @@ export default function CodeChefCard() {
     if (cached) {
       try {
         setData(JSON.parse(cached));
+        setStale(true);
         setLoading(false);
       } catch {
         localStorage.removeItem("codechefData");
@@ -43,6 +45,7 @@ export default function CodeChefCard() {
       })
       .then((res: ApiResponse) => {
         setData(res.data);
+        setStale(false);
 
         localStorage.setItem("codechefData", JSON.stringify(res.data));
 
@@ -50,7 +53,8 @@ export default function CodeChefCard() {
       })
       .catch(() => {
         setData((current) => current ?? fallbackData);
-      });
+        setStale(true);
+      }).finally(() => setLoading(false));
   }, []);
 
   if (loading && !data) {
@@ -72,7 +76,7 @@ export default function CodeChefCard() {
   return (
     <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 h-full flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:scale-[1.02]">
       {/* HEADER */}
-      <div className="flex justify-between items-center mb-3">
+      <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
         <h3 className="text-white text-sm font-medium tracking-wide">
           CodeChef{" "}
           <span className="text-orange-400 text-xs font-semibold">
@@ -90,6 +94,7 @@ export default function CodeChefCard() {
         </a>
       </div>
 
+      {stale && <p className="text-xs text-neutral-400">Saved snapshot — not live</p>}
       {/* MAIN */}
       <div className="flex items-center justify-between">
         {/* LEFT: Solved */}

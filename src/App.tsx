@@ -1,3 +1,4 @@
+import Blog from "./components/sections/Blog";
 import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
 import FeaturedProject from "./components/sections/FeaturedProject";
@@ -11,16 +12,16 @@ import Header from "./components/layout/Header";
 function App() {
   return (
     <div className="bg-neutral-950/90 text-white hide-scrollbar">
-      <header>
-        <Header />
-      </header>
-      <main>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:bg-black focus:p-4">Skip to content</a>
+      <Header />
+      <main id="main">
         <Hero />
         <About />
         <FeaturedProject />
         <OtherProjects />
-        <Contributions />
         <Experience />
+        <Blog />
+        <Contributions />
         <Contact />
       </main>
       <footer>

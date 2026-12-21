@@ -19,6 +19,7 @@ I am an Oracle Certified Professional — Java SE 21 Developer. My work focuses 
 - **Featured projects:** detailed project summaries, implementation approaches, technology stacks, screenshots, source links, and demos.
 - **Additional projects:** a wider selection of development and machine-learning work.
 - **GitHub activity:** contribution activity and coding-platform statistics.
+- **Blog:** concise recruitment and engineering reflections based on public LinkedIn posts.
 - **Contact:** email and professional profiles.
 
 ## Featured projects
