@@ -116,7 +116,7 @@ function About() {
           </motion.div>
         </motion.div>
 
-        <div className="w-full min-w-0 overflow-hidden border border-neutral-800 rounded-full bg-neutral-950">
+        <div data-thread-stitch="" className="w-full min-w-0 overflow-hidden border border-neutral-800 rounded-full bg-neutral-950">
           <div
             className="flex gap-3 px-3 py-2 w-max"
             style={{

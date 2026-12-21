@@ -23,6 +23,22 @@ export default function SpaceBackground() {
          const card = group.firstElementChild as HTMLElement | null;
          if (!card) return;
          card.classList.add("threaded-card");
+         const projects = Array.from(group.querySelectorAll<HTMLElement>("[data-thread-project]"));
+         if (projects.length) {
+           card.classList.remove("threaded-card");
+           projects.forEach((project) => {
+             project.classList.add("threaded-card");
+             project.style.setProperty("--thread-hole-x","14px");
+             const b=project.getBoundingClientRect(), x=b.left-bounds.left+14, y=b.top-bounds.top+18;
+             const edge=Math.max(5,x-30);
+             path += " C "+edge+" "+py+", "+edge+" "+(y-25)+", "+x+" "+y;
+             path += " C "+(x+22)+" "+(y+22)+", "+edge+" "+(y+30)+", "+edge+" "+(y+48);
+             px=edge; py=y+48;
+           });
+           const b=card.getBoundingClientRect(), bottom=b.bottom-bounds.top+12, exit=b.left-bounds.left+b.width*.5;
+           path += " C "+px+" "+bottom+", "+px+" "+bottom+", "+exit+" "+bottom;
+           px=exit; py=bottom; return;
+         }
          const r = card.getBoundingClientRect();
          const x = r.left - bounds.left, y = r.top - bounds.top;
          const entry = x + (i%2===0 ? 22 : r.width-22);
@@ -34,6 +50,12 @@ export default function SpaceBackground() {
          path += " C "+bend+" "+mid+", "+entry+" "+(top-65)+", "+entry+" "+top;
          path += " L "+entry+" "+(top+10)+" L "+exit+" "+bottom;
          px=exit; py=bottom;
+         const stitch=group.querySelector<HTMLElement>("[data-thread-stitch]");
+         if(stitch){
+           const b=stitch.getBoundingClientRect(), sx=b.left-bounds.left+b.width/2, sy=b.top-bounds.top+12;
+           path += " C "+px+" "+(sy-20)+", "+(sx-20)+" "+(sy-20)+", "+(sx-20)+" "+sy+" L "+(sx+20)+" "+sy+" C "+(sx+35)+" "+(sy+12)+", "+(sx+20)+" "+(b.bottom-bounds.top)+", "+sx+" "+(b.bottom-bounds.top);
+           px=sx;py=b.bottom-bounds.top;
+         }
        });
        const finalY=height-12;
        path += " C "+(px+90)+" "+(py+30)+", "+(width/2)+" "+(finalY-30)+", "+(width/2)+" "+finalY;
