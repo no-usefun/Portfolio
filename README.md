@@ -24,6 +24,14 @@ I am an Oracle Certified Professional — Java SE 21 Developer. My work focuses 
 
 ## Featured projects
 
+### R.K.TRADERS RFQ platform
+
+Industrial quotation platform with Supabase and Cloudflare Workers. [Repository](https://github.com/no-usefun/rkt-industrial).
+
+### Autonomous Portfolio Management System
+
+Deterministic multi-agent financial simulation with independent risk and compliance gates. [Repository](https://github.com/no-usefun/Autonomous-Portfolio-Management-System).
+
 ### Quiz App
 
 Full-stack examination platform with teacher and student workflows, server-side attempt validation and optional AI-assisted proctoring. Built with Next.js, Spring Boot, PostgreSQL and Python/FastAPI.

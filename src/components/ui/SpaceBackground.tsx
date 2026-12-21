@@ -20,7 +20,8 @@ export default function SpaceBackground() {
        let px = photo.right - bounds.left - 10, py = photo.top - bounds.top + photo.height * .68;
        let path = "M "+px+" "+py;
        root.querySelectorAll<HTMLElement>("[data-orbit-card]").forEach((group,i) => {
-         const card = group.firstElementChild as HTMLElement | null;
+         const stitch=group.querySelector<HTMLElement>("[data-thread-stitch]");
+         const card = (stitch ? stitch.previousElementSibling : group.firstElementChild) as HTMLElement | null;
          if (!card) return;
          card.classList.add("threaded-card");
          const projects = Array.from(group.querySelectorAll<HTMLElement>("[data-thread-project]"));
@@ -50,9 +51,9 @@ export default function SpaceBackground() {
          path += " C "+bend+" "+mid+", "+entry+" "+(top-65)+", "+entry+" "+top;
          path += " L "+entry+" "+(top+10)+" L "+exit+" "+bottom;
          px=exit; py=bottom;
-         const stitch=group.querySelector<HTMLElement>("[data-thread-stitch]");
          if(stitch){
            const b=stitch.getBoundingClientRect(), sx=b.left-bounds.left+b.width/2, sy=b.top-bounds.top+12;
+           stitch.style.setProperty("--stitch-page-y",String(b.top+window.scrollY));
            path += " C "+px+" "+(sy-20)+", "+(sx-20)+" "+(sy-20)+", "+(sx-20)+" "+sy+" L "+(sx+20)+" "+sy+" C "+(sx+35)+" "+(sy+12)+", "+(sx+20)+" "+(b.bottom-bounds.top)+", "+sx+" "+(b.bottom-bounds.top);
            px=sx;py=b.bottom-bounds.top;
          }
@@ -80,6 +81,7 @@ export default function SpaceBackground() {
        const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
        const progress=Math.max(0,Math.min(1,window.scrollY/max));
        p.style.strokeDashoffset=String(length*(1-progress));
+       document.querySelectorAll<HTMLElement>("[data-thread-stitch]").forEach(el=>{const y=el.getBoundingClientRect().top; el.style.setProperty("--stitch-progress",String(Math.max(0,Math.min(1,(window.innerHeight*.7-y)/70))));});
      });
    };
    p.style.strokeDashoffset=String(length);
