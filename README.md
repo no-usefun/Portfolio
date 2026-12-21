@@ -24,14 +24,6 @@ I am an Oracle Certified Professional — Java SE 21 Developer. My work focuses 
 
 ## Featured projects
 
-### R.K.TRADERS RFQ platform
-
-Industrial quotation platform with Supabase and Cloudflare Workers. [Repository](https://github.com/no-usefun/rkt-industrial).
-
-### Autonomous Portfolio Management System
-
-Deterministic multi-agent financial simulation with independent risk and compliance gates. [Repository](https://github.com/no-usefun/Autonomous-Portfolio-Management-System).
-
 ### Quiz App
 
 Full-stack examination platform with teacher and student workflows, server-side attempt validation and optional AI-assisted proctoring. Built with Next.js, Spring Boot, PostgreSQL and Python/FastAPI.
@@ -54,7 +46,12 @@ A document-analysis application that uses text processing, similarity analysis, 
 - **Repository:** [AI_plagarism_Checker](https://github.com/no-usefun/AI_plagarism_Checker)
 - **Demo:** [Open application](https://ai-plagarism-checker-3jzr.onrender.com/)
 
-Other projects displayed on the website include a crop recommendation system, competitive-programming statistics API, task manager, and Python mini-games.
+## Additional projects
+
+- [Autonomous Portfolio Management System](https://github.com/no-usefun/Autonomous-Portfolio-Management-System) — deterministic multi-agent financial simulation with independent risk and compliance gates.
+- [OpenENV](https://github.com/no-usefun/openENV) — support triage benchmark.
+- [FarmAgriApp](https://github.com/no-usefun/SIH-PROJECT-FRONTEND) — agricultural application frontend.
+- [Portfolio](https://github.com/no-usefun/Portfolio) — spaceship-themed developer showcase.
 
 ## Tech stack
 

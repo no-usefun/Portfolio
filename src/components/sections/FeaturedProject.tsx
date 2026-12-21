@@ -6,51 +6,6 @@ import FeaturedProjectCard from "../ui/FeaturedProjectCard";
 const base = import.meta.env.BASE_URL;
 
 const featuredProjects = [
-{
-  "id": "rkt",
-  "title": "R.K.TRADERS — Industrial RFQ Platform",
-  "overview": "Deployed industrial catalogue and multi-item quotation platform with a restricted admin portal.",
-  "problem": "Industrial buyers need a way to request quotations for multiple specifications without an online checkout.",
-  "approach": "React and TypeScript storefront backed by Supabase PostgreSQL, Auth and Storage, with Cloudflare Workers handling enquiry validation and email delivery.",
-  "features": [
-    "Multi-item RFQ cart and CSV email attachment",
-    "Category and manufacturer search",
-    "Tally CSV/XLSX import with preview and history",
-    "Admin publishing controls and row-level security",
-    "Turnstile verification and rate limiting"
-  ],
-  "tech": [
-    "React",
-    "TypeScript",
-    "Supabase",
-    "Cloudflare Workers"
-  ],
-  "github": "https://github.com/no-usefun/rkt-industrial",
-  "demo": "https://rkt-industrial.itsharsh636.workers.dev/",
-  "image": []
-},
-{
-  "id": "portfolio-simulator",
-  "title": "Autonomous Portfolio Management System",
-  "overview": "Deterministic multi-agent investment simulator for the Yubi Engineering Campus Challenge.",
-  "problem": "Portfolio allocation requires independent risk and compliance checks before execution.",
-  "approach": "Python agents coordinate allocation, risk, compliance and execution against reproducible synthetic market scenarios, with independent post-fill auditing.",
-  "features": [
-    "50 client accounts over 24 simulated months",
-    "Independent pre-trade risk and compliance gates",
-    "Post-fill invariant validation and audit events",
-    "Five-seed benchmarks and 500-client scale scenario"
-  ],
-  "tech": [
-    "Python",
-    "Multi-agent Systems",
-    "Risk Management",
-    "Quantitative Finance"
-  ],
-  "github": "https://github.com/no-usefun/Autonomous-Portfolio-Management-System",
-  "demo": "",
-  "image": []
-},
   {
     id: "quiz-app",
     title: "Quiz App — Online Examination Platform",
