@@ -25,16 +25,16 @@ function Contact() {
         className="min-h-[60vh] flex items-center"
         title="Contact"
       >
-        <div className="w-full max-w-4xl mx-auto mt-12 rounded-2xl bg-gradient-to-br from-neutral-900 to-neutral-950 border border-neutral-800 overflow-hidden relative">
+        <div className="w-full max-w-4xl mx-auto mt-12 rounded-2xl bg-neutral-900 border border-neutral-800 overflow-hidden relative">
           {/* Subtle glow accent */}
-          <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-blue-500/5 blur-2xl" />
+          
 
           <div className="grid md:grid-cols-[1fr_1px_1fr]">
             {/* LEFT */}
             <div className="p-5 md:p-10">
               {/* Availability badge */}
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs uppercase tracking-widest font-medium mb-5">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-400 shadow-[0_0_6px_#4ade80]" />
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500 border border-blue-500/20 text-blue-400 text-xs uppercase tracking-widest font-medium mb-5">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-400 " />
                 Connect with me
               </span>
 
@@ -45,9 +45,9 @@ function Contact() {
               <a
                 href="mailto:itsharsh636+contact@gmail.com"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold
-                  shadow-[0_4px_20px_rgba(59,130,246,0.3)]
+                  
                   transition-all duration-300
-                  hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(59,130,246,0.45)]
+                  hover:-translate-y-0.5 
                   active:scale-[0.97]"
               >
                 <MdEmail size={15} />
@@ -88,7 +88,7 @@ function Contact() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-neutral-700 text-neutral-400 text-xs
                         transition-all duration-200
-                        hover:border-blue-500 hover:text-blue-400 hover:bg-blue-500/5"
+                        hover:border-blue-500 hover:text-blue-400 hover:bg-blue-500"
                     >
                       <Icon size={12} />
                       Visit

@@ -33,7 +33,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Button
               className="bg-blue-600 text-white border-none transition-all duration-300 ease-out hover:-translate-y-1 
-                        hover:shadow-lg hover:shadow-blue-500/30 hover:bg-blue-500 active:scale-95"
+                          hover:bg-blue-500 active:scale-95"
               variant="outline"
               onClick={openResume}
             >
@@ -51,11 +51,7 @@ export default function Hero() {
         {/* RIGHT IMAGE */}
         <div className="flex justify-center items-center">
           <div className="relative w-full max-w-[440px] aspect-square">
-            <div
-              className="absolute inset-0 rounded-full 
-                    bg-gradient-to-r from-cyan-400 to-blue-600 
-                    blur-xl opacity-70"
-            ></div>
+            
             {/* circle background */}
             <div className="absolute inset-0 rounded-full bg-neutral-950 border-4 border-white overflow-hidden flex items-center justify-center">
               <img

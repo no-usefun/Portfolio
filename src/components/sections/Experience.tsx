@@ -67,8 +67,8 @@ function Experience() {
             key={exp.id}
             variants={cardVariant}
             className={`h-full rounded-xl border p-6 flex flex-col gap-4 transition-all duration-300
-              hover:-translate-y-1 hover:shadow-xl
-              ${"border-neutral-800 bg-gradient-to-br from-neutral-900 to-neutral-800 hover:shadow-blue-500/10 hover:border-neutral-700"}`}
+              hover:-translate-y-1 
+              ${"border-neutral-800 bg-neutral-900  hover:border-neutral-700"}`}
           >
             {/* HEADER */}
             <div>
@@ -106,7 +106,7 @@ function Experience() {
                 {exp.tech.map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs px-2.5 py-0.5 rounded-md bg-blue-600/15 text-blue-400 border border-blue-500/20"
+                    className="text-xs px-2.5 py-0.5 rounded-md bg-blue-600 text-blue-400 border border-blue-500/20"
                   >
                     {tech}
                   </span>

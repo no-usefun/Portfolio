@@ -41,3 +41,9 @@ body {
 }
 :focus-visible { outline: 2px solid #60a5fa; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+/* Matte surfaces: no frosted glass or decorative glow. */
+#root { background: #0a0a0a; }
+#root [class*="backdrop-blur"] { backdrop-filter: none; }
+#root [class*="shadow-"] { box-shadow: none; }
+#root [class*="bg-gradient"] { background-image: none; background-color: #171717; }

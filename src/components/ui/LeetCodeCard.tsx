@@ -121,7 +121,7 @@ export default function LeetCodeCard() {
 
   return (
     <div
-      className="group bg-neutral-900 border border-neutral-800 rounded-2xl p-5 h-full flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:scale-[1.02]"
+      className="group bg-neutral-900 border border-neutral-800 rounded-2xl p-5 h-full flex flex-col justify-between transition-all duration-300  hover:scale-[1.02]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -185,7 +185,7 @@ export default function LeetCodeCard() {
               cx={radius}
               cy={radius}
               transform={`rotate(-90 ${radius} ${radius})`}
-              className="transition-all duration-500 drop-shadow-[0_0_6px_rgba(34,197,94,0.4)]"
+              className="transition-all duration-500 drop-"
             />
           </svg>
 

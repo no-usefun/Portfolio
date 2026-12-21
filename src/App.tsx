@@ -11,7 +11,7 @@ import Header from "./components/layout/Header";
 
 function App() {
   return (
-    <div className="bg-neutral-950/90 text-white hide-scrollbar">
+    <div className="bg-neutral-950 text-white hide-scrollbar">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:bg-black focus:p-4">Skip to content</a>
       <Header />
       <main id="main">

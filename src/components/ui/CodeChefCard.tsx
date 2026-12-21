@@ -74,7 +74,7 @@ export default function CodeChefCard() {
   }
 
   return (
-    <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 h-full flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:scale-[1.02]">
+    <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 h-full flex flex-col justify-between transition-all duration-300  hover:scale-[1.02]">
       {/* HEADER */}
       <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
         <h3 className="text-white text-sm font-medium tracking-wide">

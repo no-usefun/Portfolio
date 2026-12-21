@@ -83,7 +83,7 @@ export default function FeaturedProjects() {
       <div className="w-full max-w-7xl mx-auto items-center">
         <motion.div
           layout
-          className={`grid md:grid-cols-[auto_1fr] gap-10 items-start`}
+          className={`grid md:grid-cols-[auto_minmax(0,1fr)] gap-6 md:gap-10 items-stretch`}
         >
           {/* LEFT SIDE */}
           <div className="w-full max-w-4xl mx-auto">
@@ -102,12 +102,12 @@ export default function FeaturedProjects() {
                     layout
                     onClick={() => setActiveProject(project)}
                     className={`group relative text-left cursor-pointer rounded-xl border
-                                bg-gradient-to-r from-neutral-900 to-neutral-800
-                                p-6 shadow-lg shadow-black/30 overflow-hidden transition-all duration-300
+                                bg-neutral-900
+                                p-6   overflow-hidden transition-all duration-300
                                 ${
                                   isActive
-                                    ? "border-blue-400 bg-gradient-to-r from-blue-950/40 to-neutral-800 shadow-lg shadow-blue-500/20 opacity-100"
-                                    : "border-neutral-800 opacity-70 hover:border-blue-400 hover:opacity-100"
+                                    ? "border-blue-400 bg-neutral-800"
+                                    : "border-neutral-800 hover:border-blue-400"
                                 }`}
                   >
                     <h3 className="text-xl font-semibold mb-2 break-words">
@@ -122,7 +122,7 @@ export default function FeaturedProjects() {
                       {project.tech.slice(0, 4).map((tech) => (
                         <span
                           key={tech}
-                          className="text-xs px-3 py-1 rounded-md bg-blue-600/90 text-white"
+                          className="text-xs px-3 py-1 rounded-md bg-blue-600 text-white"
                         >
                           {tech}
                         </span>
@@ -137,13 +137,15 @@ export default function FeaturedProjects() {
           {/* RIGHT PANEL */}
           <motion.div
             layout
-            className="border border-neutral-800 rounded-xl bg-neutral-900 p-6 min-w-0"
+            className="relative border border-neutral-800 rounded-xl bg-neutral-900 min-w-0 md:min-h-0"
           >
+            <div className="p-6 md:absolute md:inset-0 md:overflow-y-auto custom-scrollbar" tabIndex={0} aria-label="Project details">
             <AnimatePresence mode="wait">
               <motion.div key={activeProject.id}>
                 <FeaturedProjectCard project={activeProject} />
               </motion.div>
             </AnimatePresence>
+            </div>
           </motion.div>
         </motion.div>
       </div>

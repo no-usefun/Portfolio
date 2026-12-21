@@ -61,7 +61,7 @@ function About() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="bg-neutral-900 border border-blue-500/20 rounded-2xl p-5 md:p-10 max-w-4xl w-full
-            shadow-[0_0_40px_rgba(59,130,246,0.12)]"
+            "
         >
           <motion.h2
             initial={{ opacity: 0, y: 12 }}
