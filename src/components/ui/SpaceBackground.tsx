@@ -16,7 +16,8 @@ export default function SpaceBackground() {
        if (!origin) return;
        const bounds = root.getBoundingClientRect();
        const photo = origin.getBoundingClientRect();
-       const width = root.clientWidth, height = root.scrollHeight;
+       const horizontal = window.matchMedia("(min-width: 1024px)").matches;
+       const width = root.scrollWidth, height = root.scrollHeight;
        let px = photo.right - bounds.left - 10, py = photo.top - bounds.top + photo.height * .68;
        let path = "M "+px+" "+py;
        root.querySelectorAll<HTMLElement>("[data-orbit-card]").forEach((group,i) => {
@@ -25,6 +26,20 @@ export default function SpaceBackground() {
          if (!card) return;
          card.classList.add("threaded-card");
          const projects = Array.from(group.querySelectorAll<HTMLElement>("[data-thread-project]"));
+         if (horizontal) {
+           const targets = projects.length ? projects : [card];
+           if(projects.length) card.classList.remove("threaded-card");
+           targets.forEach(target => {
+             target.classList.add("threaded-card"); target.style.setProperty("--thread-hole-x","22px");
+             const b=target.getBoundingClientRect(), x=b.left-bounds.left+22, y=b.top-bounds.top+18;
+             const mid=(px+x)/2;
+             path += " C "+mid+" "+py+", "+(x-35)+" "+(y-30)+", "+x+" "+y;
+             px=b.right-bounds.left-12; py=b.bottom-bounds.top-12;
+             path += " L "+px+" "+py;
+           });
+           if(stitch){const b=stitch.getBoundingClientRect(), x=b.left-bounds.left+b.width/2,y=b.top-bounds.top+12;path += " C "+px+" "+(y-30)+", "+(x-20)+" "+(y-30)+", "+(x-20)+" "+y+" L "+(x+20)+" "+y;px=x+20;py=y;}
+           return;
+         }
          if (projects.length) {
            card.classList.remove("threaded-card");
            projects.forEach((project) => {
@@ -59,15 +74,16 @@ export default function SpaceBackground() {
          }
        });
        const finalY=height-12;
-       path += " C "+(px+90)+" "+(py+30)+", "+(width/2)+" "+(finalY-30)+", "+(width/2)+" "+finalY;
+       path += horizontal ? " C "+(px+60)+" "+py+", "+(width-40)+" "+(height/2)+", "+(width-12)+" "+(height/2) : " C "+(px+90)+" "+(py+30)+", "+(width/2)+" "+(finalY-30)+", "+(width/2)+" "+finalY;
        setOrbit({width,height,path});
      });
    };
    const observer=new ResizeObserver(measure);
    observer.observe(root);
    root.querySelectorAll("main > section, #orbit-origin").forEach(s=>observer.observe(s));
+   root.addEventListener("scroll",measure,true);
    window.addEventListener("resize",measure); measure();
-   return ()=>{observer.disconnect();window.removeEventListener("resize",measure);cancelAnimationFrame(frame);};
+   return ()=>{observer.disconnect();root.removeEventListener("scroll",measure,true);window.removeEventListener("resize",measure);cancelAnimationFrame(frame);};
  },[]);
  useEffect(()=>{
    const p=thread.current;
@@ -78,10 +94,11 @@ export default function SpaceBackground() {
    const sync=()=>{
      cancelAnimationFrame(frame);
      frame=requestAnimationFrame(()=>{
-       const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-       const progress=Math.max(0,Math.min(1,window.scrollY/max));
+       const horizontal=window.matchMedia("(min-width: 1024px)").matches;
+       const max=Math.max(1,horizontal?document.documentElement.scrollWidth-window.innerWidth:document.documentElement.scrollHeight-window.innerHeight);
+       const progress=Math.max(0,Math.min(1,(horizontal?window.scrollX:window.scrollY)/max));
        p.style.strokeDashoffset=String(length*(1-progress));
-       document.querySelectorAll<HTMLElement>("[data-thread-stitch]").forEach(el=>{const y=el.getBoundingClientRect().top; el.style.setProperty("--stitch-progress",String(Math.max(0,Math.min(1,(window.innerHeight*.7-y)/70))));});
+       document.querySelectorAll<HTMLElement>("[data-thread-stitch]").forEach(el=>{const b=el.getBoundingClientRect(); const distance=horizontal?window.innerWidth*.7-b.left:window.innerHeight*.7-b.top; el.style.setProperty("--stitch-progress",String(Math.max(0,Math.min(1,distance/70))));});
      });
    };
    p.style.strokeDashoffset=String(length);

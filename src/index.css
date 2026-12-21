@@ -120,3 +120,22 @@ body {
 .cockpit-porthole { outline:2px dashed #52647d; outline-offset:8px; }
 .ship-deck[data-deck="COM"] .ship-hull { border-radius:0 0 45% 45% / 0 0 10% 10%; }
 @media(max-width:767px){.ship-deck {padding-inline:24px}.ship-hull{inset-inline:4px}.ship-rib{width:7px}.ship-deck-label{font-size:10px;letter-spacing:.06em}.cockpit-porthole{outline-offset:4px}}
+
+/* Side-on spaceship: native horizontal document scrolling on desktop. */
+@media (min-width:1024px) {
+ html { overflow-x:auto; overflow-y:hidden; }
+ body { overflow:visible; }
+ .ship-page { width:max-content; min-width:100vw; height:100dvh; }
+ .ship-main { display:flex; align-items:stretch; width:max-content; height:100dvh; }
+ .ship-main > .ship-deck { flex:0 0 100vw; width:100vw; height:calc(100dvh - 4rem); min-height:0; overflow-y:auto; overflow-x:hidden; justify-content:safe center; scroll-margin:0; padding-block:24px; }
+ .ship-main > .ship-deck .ship-hull { inset:8px 0; border-inline:0; border-block:2px solid #344155; }
+ .ship-rib { width:auto; height:18px; left:0; right:0; top:auto; bottom:auto; }
+ .ship-rib-left { top:0; } .ship-rib-right { bottom:0; }
+ .ship-rib::after { inset:3px 12px; border-inline:0; border-block:1px dashed #52647d; }
+ .ship-bulkhead { width:14px; height:auto; top:0; bottom:0; left:auto; right:auto; clip-path:none; border-block:0; border-inline:1px solid #46566e; }
+ .ship-bulkhead-top { left:0; } .ship-bulkhead-bottom { right:0; }
+ .ship-deck[data-deck="NAV"] .ship-hull { border-radius:15% 0 0 15% / 48% 0 0 48%; border:2px solid #52647d; }
+ .ship-deck[data-deck="COM"] .ship-hull { border-radius:0 10% 10% 0 / 0 45% 45% 0; }
+ .ship-footer { position:absolute; right:0; bottom:0; width:100vw; }
+ .ship-deck[data-deck="COM"] { padding-bottom:90px; }
+}
