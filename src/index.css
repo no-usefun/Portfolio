@@ -64,3 +64,8 @@ body {
 .shooting-star::after { content: ""; position: absolute; right: 0; top: -1px; width: 3px; height: 3px; border-radius: 50%; background: #fff; }
 @keyframes meteor-fall { 0%, 78% { opacity: 0; transform: translate(-120px,-140px) rotate(48deg); } 80% { opacity: .85; } 88%,100% { opacity: 0; transform: translate(300px,350px) rotate(48deg); } }
 @media (prefers-reduced-motion: reduce) { .shooting-star { display: none; } }
+
+/* Corner punch marks, flush with the actual content card. */
+.threaded-card { position: relative; }
+.threaded-card::before { content:""; position:absolute; z-index:2; left:var(--thread-hole-x,22px); top:18px; transform:translate(-50%,-50%); width:14px; height:14px; border:2px solid #7185a5; border-radius:50%; background:#080b14; pointer-events:none; }
+.threaded-card { isolation:isolate; }
