@@ -4,6 +4,7 @@ type Orbit = { width: number; height: number; path: string };
 export default function SpaceBackground() {
  const layer = useRef<HTMLDivElement>(null);
  const thread = useRef<SVGPathElement>(null);
+ const rocket = useRef<SVGGElement>(null);
  const [orbit,setOrbit] = useState<Orbit | null>(null);
  useEffect(() => {
    const root = layer.current?.parentElement;
@@ -89,7 +90,8 @@ export default function SpaceBackground() {
    const p=thread.current;
    if(!p || !orbit) return;
    const length=p.getTotalLength();
-   p.style.strokeDasharray=String(length);
+   let lastProgress = -1;
+   let direction = 1;
    let frame=0;
    const sync=()=>{
      cancelAnimationFrame(frame);
@@ -97,12 +99,19 @@ export default function SpaceBackground() {
        const horizontal=window.matchMedia("(min-width: 1024px)").matches;
        const max=Math.max(1,horizontal?document.documentElement.scrollWidth-window.innerWidth:document.documentElement.scrollHeight-window.innerHeight);
        const progress=Math.max(0,Math.min(1,(horizontal?window.scrollX:window.scrollY)/max));
-       p.style.strokeDashoffset=String(length*(1-progress));
-       document.querySelectorAll<HTMLElement>("[data-thread-stitch]").forEach(el=>{const b=el.getBoundingClientRect(); const distance=horizontal?window.innerWidth*.7-b.left:window.innerHeight*.7-b.top; el.style.setProperty("--stitch-progress",String(Math.max(0,Math.min(1,distance/70))));});
+       if(lastProgress >= 0 && Math.abs(progress-lastProgress)>0.00001) direction=progress>lastProgress?1:-1;
+       lastProgress=progress;
+       const distance=length*progress;
+       const point=p.getPointAtLength(distance);
+       const a=p.getPointAtLength(Math.max(0,distance-3));
+       const b=p.getPointAtLength(Math.min(length,distance+3));
+       const angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+(direction<0?180:0);
+       rocket.current?.setAttribute("transform", "translate("+point.x+" "+point.y+") rotate("+angle+")");
+       rocket.current?.setAttribute("visibility","visible");
+       document.querySelectorAll<HTMLElement>("[data-thread-stitch]").forEach(el=>{el.style.setProperty("--stitch-progress",String(0));});
      });
    };
-   p.style.strokeDashoffset=String(length);
-   p.style.visibility="visible";
+
    window.addEventListener("scroll",sync,{passive:true});sync();
    return ()=>{window.removeEventListener("scroll",sync);cancelAnimationFrame(frame);};
  },[orbit]);
@@ -111,7 +120,17 @@ export default function SpaceBackground() {
    <div className="fixed inset-0 space-stars-far" />
    <div className="fixed inset-0 overflow-hidden">{Array.from({length:6},(_,i)=><span key={i} className="shooting-star" style={{left:(12+i*17)+"%",top:(3+(i*13)%45)+"%",animationDelay:(i*4.7)+"s",animationDuration:(19+i*2)+"s"}} />)}</div>
    {orbit && <svg className="absolute inset-0 w-full" width={orbit.width} height={orbit.height} viewBox={"0 0 "+orbit.width+" "+orbit.height} fill="none">
-     <path ref={thread} d={orbit.path} stroke="#76aaff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" style={{visibility:"hidden"}} />
+     <path ref={thread} d={orbit.path} stroke="none" />
+   </svg>}
+   {orbit && <svg className="rocket-flight absolute inset-0 w-full" width={orbit.width} height={orbit.height} viewBox={"0 0 "+orbit.width+" "+orbit.height} fill="none" style={{position:"absolute"}}>
+     <g ref={rocket} visibility="hidden">
+       <path d="M-12 -4 Q-24 -6 -34 0 Q-24 6 -12 4Z" fill="#38bdf8"/>
+       <path d="M-13 -2 L-26 0 L-13 2Z" fill="#fef3c7"/>
+       <path d="M-9 -6 L-15 -13 L1 -7 M-9 6 L-15 13 L1 7" fill="#2563eb" stroke="#93c5fd"/>
+       <path d="M-13 -6 Q5 -11 18 0 Q5 11 -13 6Z" fill="#e2e8f0" stroke="#64748b"/>
+       <path d="M10 -5 Q15 -3 18 0 Q15 3 10 5Z" fill="#38bdf8"/>
+       <circle cx="3" cy="0" r="4" fill="#0f172a" stroke="#60a5fa"/>
+     </g>
    </svg>}
  </div>;
 }
