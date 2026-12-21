@@ -101,8 +101,7 @@ function About() {
               Built full-stack applications including a{" "}
               <span className="text-blue-400">DSA Algorithm Visualizer</span>{" "}
               using React and Spring Boot, and an online quiz platform using
-              React, Spring Boot, and MySQL with features such as timed
-              assessments, automatic scoring, and QR-based access.
+              Next.js, Spring Boot, PostgreSQL and Python FastAPI, with timed assessments, teacher and student workflows, and optional AI-assisted proctoring.
             </motion.p>
 
             <motion.p variants={item}>

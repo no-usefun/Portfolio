@@ -27,7 +27,7 @@ export default function FeaturedProjectCard({ project }: { project: Project }) {
     >
       {/* IMAGE */}
 
-      <ProjectCarousel images={project.image} title={project.title} />
+      {project.image.length > 0 && <ProjectCarousel images={project.image} title={project.title} />}
 
       {/* TITLE */}
 
@@ -96,13 +96,13 @@ export default function FeaturedProjectCard({ project }: { project: Project }) {
           GitHub
         </a>
 
-        <a
+        {project.demo && <a
           href={project.demo}
           target="_blank" rel="noopener noreferrer"
           className="text-blue-400 hover:underline"
         >
           Live Demo
-        </a>
+        </a>}
       </div>
     </motion.div>
   );

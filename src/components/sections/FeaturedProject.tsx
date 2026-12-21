@@ -7,6 +7,18 @@ const base = import.meta.env.BASE_URL;
 
 const featuredProjects = [
   {
+    id: "quiz-app",
+    title: "Quiz App — Online Examination Platform",
+    overview: "Full-stack examination platform with teacher and student workflows, server-authoritative attempts and optional AI-assisted proctoring.",
+    problem: "Online assessments need reliable attempt management, deadline enforcement and exam integrity controls.",
+    approach: "A Next.js frontend connects to a Java Spring Boot API and PostgreSQL database. A separate Python FastAPI service provides optional proctoring telemetry while the backend controls attempt state and policy.",
+    features: ["Teacher quiz creation and results review", "Student assessments and leaderboards", "Account authentication and Google OAuth", "Server-side deadline and attempt validation", "Optional AI-assisted camera and audio proctoring", "Automated CI checks and offline exam support"],
+    tech: ["Next.js", "TypeScript", "Java", "Spring Boot", "PostgreSQL", "Python", "FastAPI"],
+    github: "https://github.com/no-usefun/quiz-app",
+    demo: "",
+    image: [],
+  },
+  {
     id: "visualizer",
     title: "Full Stack Algorithm Visualizer",
     overview:
@@ -89,7 +101,7 @@ export default function FeaturedProjects() {
           <div className="w-full max-w-4xl mx-auto">
             <motion.div
               layout
-              className={`flex flex-col gap-8 w-full md:w-[300px] items-stretch`}
+              className={`flex flex-col gap-4 w-full md:w-[300px] items-stretch`}
             >
               {featuredProjects.map((project) => {
                 const isActive = activeProject.id === project.id;
@@ -103,14 +115,14 @@ export default function FeaturedProjects() {
                     onClick={() => setActiveProject(project)}
                     className={`group relative text-left cursor-pointer rounded-xl border
                                 bg-neutral-900
-                                p-6   overflow-hidden transition-all duration-300
+                                p-4 overflow-hidden transition-all duration-300
                                 ${
                                   isActive
                                     ? "border-blue-400 bg-neutral-800"
                                     : "border-neutral-800 hover:border-blue-400"
                                 }`}
                   >
-                    <h3 className="text-xl font-semibold mb-2 break-words">
+                    <h3 className="text-lg font-semibold mb-2 break-words">
                       {project.title}
                     </h3>
 
@@ -118,7 +130,7 @@ export default function FeaturedProjects() {
                       {project.overview}
                     </p>
 
-                    <div className="flex flex-wrap gap-2 mb-4">
+                    <div className="flex flex-wrap gap-2">
                       {project.tech.slice(0, 4).map((tech) => (
                         <span
                           key={tech}

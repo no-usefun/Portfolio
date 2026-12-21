@@ -8,19 +8,13 @@ function Experience() {
 
   const experiences = [
     {
-      id: "walmart",
-      role: "Advanced Software Engineering",
-      company: "Walmart USA (Forage)",
-      type: "Forage Job Simulation",
-      duration: "August 2026",
-      points: [
-        "Completed advanced software engineering tasks focused on data structures and system design",
-        "Implemented a custom heap data structure in Java and optimized its performance",
-        "Applied concepts of software architecture, UML modeling, and database design",
-        "Worked on problem-solving scenarios involving process optimization and scalable systems",
-        "Strengthened understanding of real-world engineering workflows and technical decision-making",
-      ],
-      tech: ["Java", "Data Structures", "SQL", "System Design", "UML"],
+      id: "axxela",
+      role: "Incoming Intern",
+      company: "Axxela",
+      type: "Upcoming Internship",
+      duration: "January 2027 (expected)",
+      points: ["Scheduled to join the Kolkata office on 11 January 2027."],
+      tech: [],
     },
     {
       id: "forage",
@@ -54,7 +48,7 @@ function Experience() {
   };
 
   return (
-    <SectionContainer id="experience" title="Virtual Experience & Job Simulations">
+    <SectionContainer id="experience" title="Experience">
       <motion.div
         ref={ref}
         variants={container}
@@ -106,7 +100,7 @@ function Experience() {
                 {exp.tech.map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs px-2.5 py-0.5 rounded-md bg-blue-600 text-blue-400 border border-blue-500/20"
+                    className="text-xs px-2.5 py-0.5 rounded-md bg-blue-950 text-blue-300 border border-blue-500/20"
                   >
                     {tech}
                   </span>
