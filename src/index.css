@@ -54,3 +54,13 @@ body {
 .orbit-dash { animation: orbit-flow 18s linear infinite; }
 @keyframes orbit-flow { to { stroke-dashoffset: -180; } }
 @media (prefers-reduced-motion: reduce) { .space-stars-far,.orbit-dash { animation: none !important; } }
+
+/* Paper-punch tabs sit above each section's card group. */
+.orbit-paper-tab { width: 58px; height: 34px; flex: none; border: 1px solid #525252; border-bottom: 0; border-radius: 12px 12px 0 0; background: #171717; display: grid; place-items: center; position: relative; margin-bottom: -1px; }
+.orbit-paper-hole { display: block; width: 17px; height: 17px; border: 2px solid #64748b; border-radius: 50%; background: transparent; position: relative; }
+.orbit-paper-tab { background: radial-gradient(circle at 50% 50%, transparent 0 8px, #171717 8.5px); }
+.orbit-paper-hole::after { content: ""; position: absolute; width: 3px; height: 13px; background: #76aaff; border-radius: 2px; left: 5px; top: 0; }
+.shooting-star { position: absolute; width: 85px; height: 1px; background: linear-gradient(90deg,transparent,#b9d7ff); opacity: 0; transform: rotate(48deg); animation: meteor-fall 22s linear infinite; }
+.shooting-star::after { content: ""; position: absolute; right: 0; top: -1px; width: 3px; height: 3px; border-radius: 50%; background: #fff; }
+@keyframes meteor-fall { 0%, 78% { opacity: 0; transform: translate(-120px,-140px) rotate(48deg); } 80% { opacity: .85; } 88%,100% { opacity: 0; transform: translate(300px,350px) rotate(48deg); } }
+@media (prefers-reduced-motion: reduce) { .shooting-star { display: none; } }

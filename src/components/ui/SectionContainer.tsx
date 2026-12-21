@@ -48,7 +48,10 @@ export default function SectionContainer({
 
       {/* Section Content */}
 
-      <div className="w-full min-w-0 flex justify-center items-center">{children}</div>
+      <div className="w-full min-w-0 flex flex-col items-center">
+        {id !== "hero" && <div aria-hidden="true" className="orbit-paper-tab"><span data-orbit-hole className="orbit-paper-hole" /></div>}
+        <div className="w-full min-w-0 flex justify-center items-center">{children}</div>
+      </div>
     </section>
   );
 }
