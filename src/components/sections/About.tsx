@@ -54,13 +54,13 @@ const item = {
 function About() {
   return (
     <SectionContainer id="about" title="About">
-      <div className="flex flex-col items-center gap-6 mt-6">
+      <div className="w-full min-w-0 max-w-5xl mx-auto flex flex-col items-center gap-4 md:gap-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="bg-neutral-900 border border-blue-500/20 rounded-2xl p-5 md:p-10 max-w-4xl w-full
+          className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 sm:p-6 md:px-8 md:py-6 w-full
             "
         >
           <motion.h2
@@ -68,7 +68,7 @@ function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
-            className="text-3xl font-semibold text-white mb-6 text-center"
+            className="text-xl sm:text-2xl font-semibold text-white mb-4 text-center"
           >
             Software Engineer • Problem Solver • System Thinker
           </motion.h2>
@@ -78,7 +78,7 @@ function About() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
-            className="space-y-4 text-neutral-300 leading-relaxed text-left"
+            className="space-y-3 text-sm sm:text-base text-neutral-300 leading-relaxed text-left"
           >
             <motion.p variants={item}>
               Computer Science undergraduate at VIT-AP with a{" "}
@@ -117,9 +117,9 @@ function About() {
           </motion.div>
         </motion.div>
 
-        <div className="w-full max-w-4xl overflow-hidden border border-neutral-800 rounded-full bg-neutral-950">
+        <div className="w-full min-w-0 overflow-hidden border border-neutral-800 rounded-full bg-neutral-950">
           <div
-            className="flex gap-3 px-3 w-max"
+            className="flex gap-3 px-3 py-2 w-max"
             style={{
               animation: "marquee 28s linear infinite",
             }}
