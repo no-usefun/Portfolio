@@ -14,7 +14,7 @@ function App() {
     <div className="bg-neutral-950 text-white hide-scrollbar">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:bg-black focus:p-4">Skip to content</a>
       <Header />
-      <main id="main">
+      <main id="main" className="pt-16 scroll-mt-16">
         <Hero />
         <About />
         <FeaturedProject />

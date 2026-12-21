@@ -11,7 +11,7 @@ export default function Hero() {
     window.open("https://www.linkedin.com/in/no-usefun", "_blank", "noopener,noreferrer");
 
   return (
-    <SectionContainer id="hero" className="text-white pt-28 md:pt-32">
+    <SectionContainer id="hero" className="text-white">
       <div className="relative max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-8 md:gap-16 items-center px-0">
         {/* LEFT CONTENT */}
         <div>

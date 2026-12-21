@@ -18,7 +18,7 @@ export default function SectionContainer({
   return (
     <section
       id={id}
-      className={`min-h-0 py-12 md:py-20 flex flex-col items-center justify-start scroll-mt-20 px-6 ${className}`}
+      className={`min-h-[calc(100dvh-4rem)] py-8 md:py-12 flex flex-col items-center justify-center scroll-mt-16 px-6 ${className}`}
     >
       {/* Title Block */}
 
@@ -29,7 +29,7 @@ export default function SectionContainer({
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
             viewport={{ once: true, amount: 0.3 }}
-            className="text-4xl font-bold tracking-wide text-center"
+            className="text-3xl md:text-4xl font-bold tracking-wide text-center"
           >
             {title}
           </motion.h2>
@@ -48,7 +48,7 @@ export default function SectionContainer({
 
       {/* Section Content */}
 
-      <div className="w-full flex justify-center items-center">{children}</div>
+      <div className="w-full min-w-0 flex justify-center items-center">{children}</div>
     </section>
   );
 }

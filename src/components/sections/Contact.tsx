@@ -22,10 +22,9 @@ function Contact() {
     <>
       <SectionContainer
         id="contact"
-        className="min-h-[60vh] flex items-center"
         title="Contact"
       >
-        <div className="w-full max-w-4xl mx-auto mt-12 rounded-2xl bg-neutral-900 border border-neutral-800 overflow-hidden relative">
+        <div className="w-full max-w-4xl mx-auto rounded-2xl bg-neutral-900 border border-neutral-800 overflow-hidden relative">
           {/* Subtle glow accent */}
           
 
