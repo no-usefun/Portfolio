@@ -54,13 +54,13 @@ const item = {
 function About() {
   return (
     <SectionContainer id="about" title="About">
-      <div className="w-full min-w-0 max-w-5xl mx-auto flex flex-col items-center gap-4 md:gap-6">
+      <div className="w-full min-w-0 max-w-5xl mx-auto flex flex-col items-center gap-3 md:gap-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 sm:p-6 md:px-8 md:py-6 w-full
+          className="about-copy bg-neutral-900 border border-neutral-800 rounded-2xl p-5 sm:p-6 md:px-8 md:py-6 w-full
             "
         >
           <motion.h2
@@ -116,10 +116,10 @@ function About() {
           </motion.div>
         </motion.div>
 
-        <div data-thread-stitch="" className="w-full min-w-0 overflow-hidden border border-neutral-800 rounded-full bg-neutral-950">
+        <div data-thread-stitch="" className="skills-strip w-full min-w-0 overflow-hidden border border-neutral-800 rounded-full bg-neutral-950">
           <span aria-hidden="true" className="skills-stitch-line" />
           <div
-            className="flex gap-3 px-3 py-2 w-max"
+            className="flex gap-3 px-3 py-1 w-max"
             style={{
               animation: "marquee 28s linear infinite",
             }}

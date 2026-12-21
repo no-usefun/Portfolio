@@ -23,7 +23,7 @@ export default function FeaturedProjectCard({ project }: { project: Project }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.35 }}
-      className="flex flex-col gap-6"
+      className="flex flex-col gap-4"
     >
       {/* IMAGE */}
 

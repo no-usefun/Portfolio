@@ -139,3 +139,49 @@ body {
  .ship-footer { position:absolute; right:0; bottom:0; width:100vw; }
  .ship-deck[data-deck="COM"] { padding-bottom:90px; }
 }
+
+/* Viewport fit: reserve header and hull clearance, keep only necessary inner scrolling. */
+@media (min-width:1024px) {
+ html { scrollbar-width:none; }
+ html::-webkit-scrollbar { display:none; }
+ .ship-page,.ship-main { height:100dvh; box-sizing:border-box; }
+ .ship-main > .ship-deck { padding:clamp(24px,4vh,40px) clamp(30px,5vw,80px); justify-content:flex-start; scrollbar-width:none; }
+ .ship-main > .ship-deck::-webkit-scrollbar { display:none; }
+ .ship-deck-label { flex:none; margin-bottom:clamp(6px,1.4vh,14px); }
+ .ship-deck-inner { margin-block:auto; width:100%; min-width:0; flex:none; display:flex; flex-direction:column; align-items:center; }
+ .ship-section-title { margin-bottom:clamp(12px,2.5vh,24px); gap:8px; }
+ .ship-section-title h2 { font-size:clamp(24px,4.3vh,38px); line-height:1.15; }
+ .ship-deck .orbit-card-group { max-width: min(1280px,100%); }
+ .ship-deck[data-deck="COM"] { padding-bottom:70px; }
+ #about .about-copy { padding:clamp(14px,2.5vh,26px) clamp(20px,3vw,36px); }
+ #about .about-copy h2 { font-size:clamp(18px,3vh,26px); margin-bottom:12px; }
+ #about .about-copy p { font-size:clamp(13px,1.9vh,16px); line-height:1.5; }
+ #about .about-copy p+p { margin-top:8px; }
+ #about .skills-strip { padding-top:12px; }
+ #about .skill-tile { height:clamp(36px,6vh,54px); width:72px; }
+ #hero #orbit-origin { max-width:min(340px,44vh); }
+ #hero .cockpit-console { padding:clamp(16px,3vh,30px); gap:clamp(20px,4vw,48px); }
+ #hero .cockpit-console h1 { font-size:clamp(30px,6vh,56px); }
+ #hero .cockpit-console h2 { font-size:clamp(17px,2.8vh,24px); }
+ #featured-projects .project-selector { padding:10px 12px 10px 28px; }
+ #featured-projects .project-selector h3 { font-size:clamp(13px,2vh,17px); margin-bottom:5px; }
+ #featured-projects .project-selector p { line-height:1.35; margin-bottom:6px; }
+ #featured-projects .project-selector span { padding:2px 6px; font-size:10px; }
+ #featured-projects .project-detail-scroll { padding:16px; }
+ #featured-projects .project-detail-scroll img { max-height:clamp(110px,24vh,220px); object-fit:contain; }
+ #experience .experience-card { padding:clamp(14px,2.5vh,24px); gap:10px; }
+ #experience .experience-card ul { line-height:1.45; }
+ #blog article { padding:clamp(16px,2.5vh,24px); }
+ #contributions .contribution-stack { gap:12px; }
+ #contributions .github-panel { padding:14px 20px; }
+ #contributions .coding-panel { height:210px; }
+}
+@media (min-width:1024px) and (max-height:720px) {
+ .ship-main > .ship-deck { padding-block:22px; }
+ .ship-deck-label { margin-bottom:5px; }
+ .ship-section-title { margin-bottom:12px; }
+ #about .about-copy { padding-block:12px; }
+ #about .about-copy p { font-size:13px; }
+ #about .skill-tile { height:36px; }
+ #contributions .coding-panel { height:200px; }
+}

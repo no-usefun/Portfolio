@@ -45,7 +45,7 @@ export default function Blog() {
  ));
  return <SectionContainer id="blog" title="Blog & Technical Insights">
    <div className="w-full min-w-0 max-w-7xl">
-     <p className="text-neutral-400 mb-4">Short reflections from my engineering and interview journey.</p>
+     <p className="text-neutral-400 mb-3">Short reflections from my engineering and interview journey.</p>
      <div ref={track} tabIndex={0} aria-label="Blog posts, scroll horizontally" className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-2" onMouseEnter={()=>{interacting.current=true}} onMouseLeave={()=>{interacting.current=false}} onFocusCapture={()=>{focused.current=true}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget)) focused.current=false}} onTouchStart={()=>{touching.current=true}} onTouchEnd={()=>{touching.current=false}} onTouchCancel={()=>{touching.current=false}}>
        <div ref={first} className="flex shrink-0 gap-4 pr-4 items-stretch">{cards(false)}</div>
        <div aria-hidden="true" className="flex shrink-0 gap-4 pr-4 items-stretch">{cards(true)}</div>

@@ -54,13 +54,13 @@ function Experience() {
         variants={container}
         initial="hidden"
         animate={isInView ? "show" : "hidden"}
-        className="w-full max-w-6xl mx-auto mt-6 grid md:grid-cols-2 gap-6 items-stretch"
+        className="w-full max-w-6xl mx-auto grid md:grid-cols-2 gap-6 items-stretch"
       >
         {experiences.map((exp) => (
           <motion.div
             key={exp.id}
             variants={cardVariant}
-            className={`h-full rounded-xl border p-6 flex flex-col gap-4 transition-all duration-300
+            className={`experience-card h-full rounded-xl border p-6 flex flex-col gap-4 transition-all duration-300
               hover:-translate-y-1 
               ${"border-neutral-800 bg-neutral-900  hover:border-neutral-700"}`}
           >

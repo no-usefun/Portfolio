@@ -22,7 +22,7 @@ export default function Hero() {
             Software Engineer | Java & Backend Development
           </h2>
 
-          <p className="mt-6 text-neutral-400 leading-relaxed max-w-xl">
+          <p className="mt-4 text-neutral-400 leading-relaxed max-w-xl">
             Computer Science undergraduate at VIT-AP (9.37 CGPA), building full-stack applications with Java, Spring Boot, REST APIs and React.
           </p>
 
@@ -31,7 +31,7 @@ export default function Hero() {
             <span className="block text-blue-300">Java SE 21 Developer</span>
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-3">
             <Button
               className="bg-blue-600 text-white border-none transition-all duration-300 ease-out hover:-translate-y-1 
                           hover:bg-blue-500 active:scale-95"

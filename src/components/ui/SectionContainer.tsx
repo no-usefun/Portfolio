@@ -33,6 +33,7 @@ export default function SectionContainer({
       data-deck={deck?.code}
       className={`ship-deck min-h-[calc(100dvh-4rem)] py-8 md:py-12 flex flex-col items-center justify-center scroll-mt-16 px-6 ${className}`}
     >
+      <div className="ship-deck-inner w-full min-w-0 flex flex-col items-center">
       {deck && <>
         <div className="ship-hull" aria-hidden="true"><span className="ship-rib ship-rib-left"/><span className="ship-rib ship-rib-right"/><span className="ship-bulkhead ship-bulkhead-top"/><span className="ship-bulkhead ship-bulkhead-bottom"/></div>
         <div className="ship-deck-label"><span>DECK {deck.number}</span><span>{deck.name}</span><span aria-hidden="true" className="ship-status-dot"/></div>
@@ -40,9 +41,9 @@ export default function SectionContainer({
       {/* Title Block */}
 
       {title && (
-        <div className="relative flex flex-col items-center gap-3 mb-6 md:mb-8">
+        <div className="ship-section-title relative flex flex-col items-center gap-3 mb-6 md:mb-8">
           <motion.h2
-            initial={{ opacity: 0, y: -60 }}
+            initial={{ opacity: 0, y: -8 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -69,6 +70,7 @@ export default function SectionContainer({
         <div className="orbit-card-group relative w-full min-w-0 flex justify-center items-center" data-orbit-card={id !== "hero" ? "" : undefined}>
           {children}
         </div>
+      </div>
       </div>
     </section>
   );

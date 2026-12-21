@@ -95,7 +95,7 @@ export default function FeaturedProjects() {
       <div className="w-full max-w-7xl mx-auto items-center">
         <motion.div
           layout
-          className={`grid md:grid-cols-[auto_minmax(0,1fr)] gap-6 md:gap-10 items-stretch`}
+          className={`grid md:grid-cols-[auto_minmax(0,1fr)] gap-4 md:gap-6 items-stretch`}
         >
           {/* LEFT SIDE */}
           <div className="w-full max-w-4xl mx-auto">
@@ -152,7 +152,7 @@ export default function FeaturedProjects() {
             layout
             className="project-detail relative border border-neutral-800 rounded-xl bg-neutral-900 min-w-0 md:min-h-0"
           >
-            <div className="p-6 md:absolute md:inset-0 md:overflow-y-auto custom-scrollbar" tabIndex={0} aria-label="Project details">
+            <div className="project-detail-scroll p-6 md:absolute md:inset-0 md:overflow-y-auto custom-scrollbar" tabIndex={0} aria-label="Project details">
             <AnimatePresence mode="wait">
               <motion.div key={activeProject.id}>
                 <FeaturedProjectCard project={activeProject} />
