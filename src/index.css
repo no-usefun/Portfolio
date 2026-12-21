@@ -185,3 +185,28 @@ body {
  #about .skill-tile { height:36px; }
  #contributions .coding-panel { height:200px; }
 }
+
+/* Final aerospace design: matte structural plating and a dedicated flight lane. */
+.flight-overlay { position:fixed; inset:0; z-index:40; pointer-events:none; }
+.flight-viewport { position:absolute; inset:0; overflow:visible; }
+.flight-rail { position:absolute; bottom:24px; left:48px; right:48px; height:1px; background:#334155; }
+.flight-rail span { display:block; height:1px; background:#60a5fa; }
+.ship-hull { background:#101722; border-color:#53647b; }
+.ship-hull-plate { position:absolute; left:24px; right:24px; height:6px; background:#26364a; border:1px solid #53647b; }
+.ship-hull-plate-top { top:19px; } .ship-hull-plate-bottom { bottom:19px; }
+.ship-deck-label { letter-spacing:.09em; color:#a5b8d1; }
+.ship-deck-label span:first-child { border-color:#46566e; color:#dbeafe; }
+.ship-deck .orbit-card-group .rounded-xl,.ship-deck .orbit-card-group .rounded-2xl { background-color:#171f2b; border-color:#39485c; }
+.ship-section-title h2 { letter-spacing:-.025em; }
+.threaded-card::before,[data-thread-stitch]::before,[data-thread-stitch]::after,.skills-stitch-line { display:none; }
+@media(min-width:1024px){
+ .ship-main > .ship-deck { height:calc(100dvh - 4rem - 48px); padding-block:clamp(32px,5vh,48px); }
+ .ship-main > .ship-deck .ship-hull { inset:8px 4px; border:2px solid #53647b; border-radius:8px; }
+ .ship-main > .ship-deck[data-deck="NAV"] .ship-hull { border-radius:18% 8px 8px 18% / 48% 8px 8px 48%; }
+ .ship-main > .ship-deck[data-deck="COM"] .ship-hull { border-radius:8px 12% 12% 8px / 8px 35% 35% 8px; }
+ .ship-rib { height:20px; background:#26364a; }
+ .ship-footer { bottom:48px; }
+ #hero .cockpit-console { background:#111c2a; border:2px solid #53647b; }
+}
+@media(max-width:1023px){.flight-rail{display:none}.ship-deck{padding-right:48px}.ship-hull-plate{display:none}}
+@media(prefers-reduced-motion:reduce){.flight-viewport{display:none}}

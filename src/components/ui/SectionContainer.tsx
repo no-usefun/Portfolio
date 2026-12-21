@@ -35,7 +35,7 @@ export default function SectionContainer({
     >
       <div className="ship-deck-inner w-full min-w-0 flex flex-col items-center">
       {deck && <>
-        <div className="ship-hull" aria-hidden="true"><span className="ship-rib ship-rib-left"/><span className="ship-rib ship-rib-right"/><span className="ship-bulkhead ship-bulkhead-top"/><span className="ship-bulkhead ship-bulkhead-bottom"/></div>
+        <div className="ship-hull" aria-hidden="true"><span className="ship-rib ship-rib-left"/><span className="ship-rib ship-rib-right"/><span className="ship-bulkhead ship-bulkhead-top"/><span className="ship-bulkhead ship-bulkhead-bottom"/><span className="ship-hull-plate ship-hull-plate-top"/><span className="ship-hull-plate ship-hull-plate-bottom"/></div>
         <div className="ship-deck-label"><span>DECK {deck.number}</span><span>{deck.name}</span><span aria-hidden="true" className="ship-status-dot"/></div>
       </>}
       {/* Title Block */}
