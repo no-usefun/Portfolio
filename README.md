@@ -15,13 +15,20 @@ I am an Oracle Certified Professional — Java SE 21 Developer. My work focuses 
 
 - **Introduction:** developer profile, resume link, GitHub, and LinkedIn.
 - **About:** background, engineering interests, and technical skills.
-- **Experience:** technology virtual experience programs completed through Forage.
+- **Experience:** upcoming Axxela internship and Deloitte Forage job simulation.
 - **Featured projects:** detailed project summaries, implementation approaches, technology stacks, screenshots, source links, and demos.
 - **Additional projects:** a wider selection of development and machine-learning work.
 - **GitHub activity:** contribution activity and coding-platform statistics.
+- **Blog:** concise recruitment and engineering reflections based on public LinkedIn posts.
 - **Contact:** email and professional profiles.
 
 ## Featured projects
+
+### Quiz App
+
+Full-stack examination platform with teacher and student workflows, server-side attempt validation and optional AI-assisted proctoring. Built with Next.js, Spring Boot, PostgreSQL and Python/FastAPI.
+
+- [Repository](https://github.com/no-usefun/quiz-app)
 
 ### Full Stack Algorithm Visualizer
 
@@ -39,7 +46,12 @@ A document-analysis application that uses text processing, similarity analysis, 
 - **Repository:** [AI_plagarism_Checker](https://github.com/no-usefun/AI_plagarism_Checker)
 - **Demo:** [Open application](https://ai-plagarism-checker-3jzr.onrender.com/)
 
-Other projects displayed on the website include a crop recommendation system, competitive-programming statistics API, task manager, and Python mini-games.
+## Additional projects
+
+- [Autonomous Portfolio Management System](https://github.com/no-usefun/Autonomous-Portfolio-Management-System) — deterministic multi-agent financial simulation with independent risk and compliance gates.
+- [OpenENV](https://github.com/no-usefun/openENV) — support triage benchmark.
+- [FarmAgriApp](https://github.com/no-usefun/SIH-PROJECT-FRONTEND) — agricultural application frontend.
+- [Portfolio](https://github.com/no-usefun/Portfolio) — spaceship-themed developer showcase.
 
 ## Tech stack
 

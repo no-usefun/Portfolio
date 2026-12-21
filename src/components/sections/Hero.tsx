@@ -4,37 +4,37 @@ import profile from "../../assets/profile.png";
 import ScrambleText from "../ui/ScrambledText";
 
 export default function Hero() {
-  const openResume = () => window.open("https://shorturl.at/XYaKW", "_blank");
+  const openResume = () => window.open("https://shorturl.at/XYaKW", "_blank", "noopener,noreferrer");
   const openGitHub = () =>
-    window.open("https://github.com/no-usefun", "_blank");
+    window.open("https://github.com/no-usefun", "_blank", "noopener,noreferrer");
   const openLinkedIn = () =>
-    window.open("https://www.linkedin.com/in/no-usefun", "_blank");
+    window.open("https://www.linkedin.com/in/no-usefun", "_blank", "noopener,noreferrer");
 
   return (
-    <SectionContainer id="hero" className="snap text-white mt-15 pt-20">
-      <div className="relative mt-10 max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center px-6">
+    <SectionContainer id="hero" className="text-white">
+      <div className="cockpit-console relative max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-8 md:gap-16 items-center px-0">
         {/* LEFT CONTENT */}
         <div>
+          <div className="cockpit-readout" aria-hidden="true">CREW PROFILE / COMMAND CONSOLE</div>
           <ScrambleText text="Harsh Agarwal" />
 
           <h2 className="mt-4 text-xl md:text-2xl text-blue-400 font-semibold">
-            Software Engineer | Backend & Data Structures
+            Software Engineer | Java & Backend Development
           </h2>
 
-          <p className="mt-6 text-neutral-400 leading-relaxed max-w-xl">
-            Focused on building efficient software with strong foundations in
-            data structures, algorithms, and backend development.
+          <p className="mt-4 text-neutral-400 leading-relaxed max-w-xl">
+            Computer Science undergraduate at VIT-AP (9.37 CGPA), building full-stack applications with Java, Spring Boot, REST APIs and React.
           </p>
 
           <p className="mt-2 text-neutral-200 leading-relaxed max-w-xl">
             Oracle Certified Professional
-            <p className="text-blue-300 max-w-l">Java SE 21 Developer</p>
+            <span className="block text-blue-300">Java SE 21 Developer</span>
           </p>
 
-          <div className="mt-8 flex gap-4">
+          <div className="mt-5 flex flex-wrap gap-3">
             <Button
               className="bg-blue-600 text-white border-none transition-all duration-300 ease-out hover:-translate-y-1 
-                        hover:shadow-lg hover:shadow-blue-500/30 hover:bg-blue-500 active:scale-95"
+                          hover:bg-blue-500 active:scale-95"
               variant="outline"
               onClick={openResume}
             >
@@ -51,29 +51,15 @@ export default function Hero() {
 
         {/* RIGHT IMAGE */}
         <div className="flex justify-center items-center">
-          <div className="relative w-[440px] h-[440px]">
-            <div
-              className="absolute w-[450px] h-[450px] rounded-full 
-                    bg-gradient-to-r from-cyan-400 to-blue-600 
-                    blur-xl opacity-70"
-            ></div>
+          <div id="orbit-origin" className="relative w-full max-w-[440px] aspect-square">
+            
             {/* circle background */}
-            <div className="absolute inset-0 rounded-full bg-neutral-950 border-4 border-white overflow-hidden flex items-center justify-center">
+            <div className="cockpit-porthole absolute inset-0 rounded-full bg-neutral-950 border-4 border-slate-500 overflow-hidden flex items-center justify-center">
               <img
                 src={profile}
                 alt="Harsh"
                 draggable="false"
-                className="w-[400px] -translate-y-7 object-cover"
-              />
-            </div>
-
-            {/* head overlay */}
-            <div className="absolute top-[-277px] right-[18px] flex items-start justify-center overflow-hidden">
-              <img
-                src={profile}
-                alt="Harsh"
-                draggable="false"
-                className="w-[403px] translate-y-[200px] object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
           </div>

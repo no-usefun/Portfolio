@@ -1,21 +1,16 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 interface ProjectCarousel {
   images: string[];
+  title: string;
 }
 
-export default function ProjectCarousel({ images }: ProjectCarousel) {
+export default function ProjectCarousel({ images, title }: ProjectCarousel) {
   const [index, setIndex] = useState(0);
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % images.length);
-    }, 2000);
 
-    return () => clearInterval(interval);
-  }, [images.length]);
 
   return (
-    <div className="flex mx-auto relative w-[70%] h-auto overflow-hidden rounded-xl justify-center border border-blue-800">
+    <div className="flex mx-auto relative w-full h-auto overflow-hidden rounded-xl justify-center border border-blue-800">
       {/* IMAGE TRACK */}
 
       <div
@@ -26,6 +21,8 @@ export default function ProjectCarousel({ images }: ProjectCarousel) {
           <img
             key={i}
             src={img}
+            alt={`${title} screenshot ${i + 1}`}
+            loading="lazy"
             className="w-full flex-shrink-0 object-cover aspect-video max-h-[300px]"
           />
         ))}
@@ -37,6 +34,9 @@ export default function ProjectCarousel({ images }: ProjectCarousel) {
         {images.map((_, i) => (
           <button
             key={i}
+            type="button"
+            aria-label={`Show screenshot ${i + 1}`}
+            aria-pressed={index === i}
             onClick={() => setIndex(i)}
             className={`h-3 w-3 rounded-full transition
             ${index === i ? "bg-blue-500" : "bg-white/80"}`}

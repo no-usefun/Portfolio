@@ -1,39 +1,12 @@
+import { useState } from "react";
+const links = [["Home","hero"],["About","about"],["Projects","featured-projects"],["Research","other-projects"],["Experience","experience"],["Blog","blog"],["Contributions","contributions"],["Contact","contact"]];
 export default function Header() {
-  return (
-    <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-md border-b border-neutral-800">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
-        {/* Brand */}
-        <a
-          href="#hero"
-          className="text-white font-semibold text-lg tracking-wide"
-        >
-          Harsh<span className="text-blue-500">.</span>
-        </a>
-
-        {/* Navigation (ONLY in professional mode) */}
-        {
-          <nav className="hidden md:flex gap-8 text-neutral-400 text-sm">
-            <a href="#about" className="hover:text-white transition">
-              About
-            </a>
-            <a
-              href="#featured-projects"
-              className="hover:text-white transition"
-            >
-              Projects
-            </a>
-            <a href="#contributions" className="hover:text-white transition">
-              Contributions
-            </a>
-            <a href="#experience" className="hover:text-white transition">
-              Experience
-            </a>
-            <a href="#contact" className="hover:text-white transition">
-              Contact
-            </a>
-          </nav>
-        }
-      </div>
-    </header>
-  );
+ const [open,setOpen]=useState(false);
+ return <header className="fixed top-0 inset-x-0 z-50 bg-neutral-950  border-b border-neutral-800">
+ <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+ <a href="#hero" className="font-semibold text-lg" onClick={()=>setOpen(false)}>Harsh<span className="text-blue-400">.</span></a>
+ <button type="button" className="md:hidden border rounded px-3 py-2" aria-expanded={open} aria-controls="portfolio-nav" onClick={()=>setOpen(!open)}>{open?"Close":"Menu"}</button>
+ <nav id="portfolio-nav" aria-label="Main navigation" className={(open?"flex":"hidden")+" absolute top-16 inset-x-0 bg-neutral-950 p-6 flex-col gap-4 md:static md:flex md:flex-row md:p-0 md:bg-transparent md:gap-4 text-sm text-neutral-300"}>
+ {links.map(([label,id])=><a key={id} href={"#"+id} onClick={()=>setOpen(false)} className="hover:text-white">{label}</a>)}
+ </nav></div></header>;
 }

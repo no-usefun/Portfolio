@@ -54,21 +54,21 @@ const item = {
 function About() {
   return (
     <SectionContainer id="about" title="About">
-      <div className="flex flex-col items-center gap-6 mt-6">
+      <div className="w-full min-w-0 max-w-5xl mx-auto flex flex-col items-center gap-3 md:gap-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="bg-neutral-900 border border-blue-500/20 rounded-2xl p-10 max-w-4xl w-full
-            shadow-[0_0_40px_rgba(59,130,246,0.12)]"
+          className="about-copy bg-neutral-900 border border-neutral-800 rounded-2xl p-5 sm:p-6 md:px-8 md:py-6 w-full
+            "
         >
           <motion.h2
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
-            className="text-3xl font-semibold text-white mb-6 text-center"
+            className="text-xl sm:text-2xl font-semibold text-white mb-4 text-center"
           >
             Software Engineer • Problem Solver • System Thinker
           </motion.h2>
@@ -78,7 +78,7 @@ function About() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.2 }}
-            className="space-y-4 text-neutral-300 leading-relaxed text-justify"
+            className="space-y-3 text-sm sm:text-base text-neutral-300 leading-relaxed text-left"
           >
             <motion.p variants={item}>
               Computer Science undergraduate at VIT-AP with a{" "}
@@ -101,8 +101,7 @@ function About() {
               Built full-stack applications including a{" "}
               <span className="text-blue-400">DSA Algorithm Visualizer</span>{" "}
               using React and Spring Boot, and an online quiz platform using
-              React, Spring Boot, and MySQL with features such as timed
-              assessments, automatic scoring, and QR-based access.
+              Next.js, Spring Boot, PostgreSQL and Python FastAPI, with timed assessments, teacher and student workflows, and optional AI-assisted proctoring.
             </motion.p>
 
             <motion.p variants={item}>
@@ -117,9 +116,10 @@ function About() {
           </motion.div>
         </motion.div>
 
-        <div className="w-full max-w-4xl overflow-hidden border border-neutral-800 rounded-full bg-neutral-950">
+        <div data-thread-stitch="" className="skills-strip w-full min-w-0 overflow-hidden border border-neutral-800 rounded-full bg-neutral-950">
+          <span aria-hidden="true" className="skills-stitch-line" />
           <div
-            className="flex gap-3 px-3 w-max"
+            className="flex gap-3 px-3 py-1 w-max"
             style={{
               animation: "marquee 28s linear infinite",
             }}

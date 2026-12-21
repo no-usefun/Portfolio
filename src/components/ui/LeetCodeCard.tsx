@@ -32,6 +32,7 @@ export default function LeetCodeCard() {
   const [data, setData] = useState<LeetCodeData | null>(null);
   const [hovered, setHovered] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [stale, setStale] = useState(false);
 
   const fallbackData: LeetCodeData = {
     total: {
@@ -65,6 +66,7 @@ export default function LeetCodeCard() {
     if (cached) {
       try {
         setData(JSON.parse(cached));
+        setStale(true);
         setLoading(false);
       } catch {
         localStorage.removeItem("leetcodeData");
@@ -78,12 +80,14 @@ export default function LeetCodeCard() {
       })
       .then((res: ApiResponse) => {
         setData(res.data);
+        setStale(false);
         localStorage.setItem("leetcodeData", JSON.stringify(res.data));
         setLoading(false);
       })
       .catch(() => {
         setData((current) => current ?? fallbackData);
-      });
+        setStale(true);
+      }).finally(() => setLoading(false));
   }, []);
 
   if (loading && !data) {
@@ -104,7 +108,7 @@ export default function LeetCodeCard() {
 
   const solved = data.total.solved;
   const total = data.total.total;
-  const acceptance = Number(data.stats.acceptanceRate);
+  const acceptance = Number.parseFloat(data.stats.acceptanceRate);
 
   const percent = hovered ? acceptance : (solved / total) * 100;
 
@@ -117,12 +121,12 @@ export default function LeetCodeCard() {
 
   return (
     <div
-      className="group bg-neutral-900 border border-neutral-800 rounded-2xl p-5 h-full flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:scale-[1.02]"
+      className="group bg-neutral-900 border border-neutral-800 rounded-2xl p-5 h-full flex flex-col justify-between transition-all duration-300  hover:scale-[1.02]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       {/* HEADER */}
-      <div className="flex justify-between items-center mb-3">
+      <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
         <h3 className="text-white text-sm font-medium">LeetCode</h3>
 
         <a
@@ -135,6 +139,7 @@ export default function LeetCodeCard() {
         </a>
       </div>
 
+      {stale && <p className="text-xs text-neutral-400">Saved snapshot — not live</p>}
       {/* MAIN */}
       <div className="flex items-center justify-between">
         {/* LEFT: CIRCLE */}
@@ -180,7 +185,7 @@ export default function LeetCodeCard() {
               cx={radius}
               cy={radius}
               transform={`rotate(-90 ${radius} ${radius})`}
-              className="transition-all duration-500 drop-shadow-[0_0_6px_rgba(34,197,94,0.4)]"
+              className="transition-all duration-500 drop-"
             />
           </svg>
 
@@ -211,7 +216,7 @@ export default function LeetCodeCard() {
         </div>
 
         {/* RIGHT: DIFFICULTY BARS */}
-        <div className="flex flex-col gap-2 w-[150px] text-2xl font-bold text-white">
+        <div className="flex flex-col gap-2 w-[130px] min-w-0 text-2xl font-bold text-white">
           <DiffBar
             label="Easy"
             value={data.difficulty.easy}

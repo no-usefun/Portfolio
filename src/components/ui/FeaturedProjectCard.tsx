@@ -23,11 +23,11 @@ export default function FeaturedProjectCard({ project }: { project: Project }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.35 }}
-      className="flex flex-col gap-6"
+      className="flex flex-col gap-4"
     >
       {/* IMAGE */}
 
-      <ProjectCarousel images={project.image} />
+      {project.image.length > 0 && <ProjectCarousel images={project.image} title={project.title} />}
 
       {/* TITLE */}
 
@@ -90,19 +90,19 @@ export default function FeaturedProjectCard({ project }: { project: Project }) {
       <div className="flex gap-6 pt-2">
         <a
           href={project.github}
-          target="_blank"
+          target="_blank" rel="noopener noreferrer"
           className="text-blue-400 hover:underline"
         >
           GitHub
         </a>
 
-        <a
+        {project.demo && <a
           href={project.demo}
-          target="_blank"
+          target="_blank" rel="noopener noreferrer"
           className="text-blue-400 hover:underline"
         >
           Live Demo
-        </a>
+        </a>}
       </div>
     </motion.div>
   );

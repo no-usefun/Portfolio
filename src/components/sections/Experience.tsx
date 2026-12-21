@@ -8,19 +8,13 @@ function Experience() {
 
   const experiences = [
     {
-      id: "walmart",
-      role: "Advanced Software Engineering",
-      company: "Walmart USA (Forage)",
-      type: "Virtual Experience Program",
-      duration: "August 2026",
-      points: [
-        "Completed advanced software engineering tasks focused on data structures and system design",
-        "Implemented a custom heap data structure in Java and optimized its performance",
-        "Applied concepts of software architecture, UML modeling, and database design",
-        "Worked on problem-solving scenarios involving process optimization and scalable systems",
-        "Strengthened understanding of real-world engineering workflows and technical decision-making",
-      ],
-      tech: ["Java", "Data Structures", "SQL", "System Design", "UML"],
+      id: "axxela",
+      role: "Incoming Intern — Trading & Market Analysis",
+      company: "Axxela",
+      type: "Upcoming Internship",
+      duration: "January 2027 (expected)",
+      points: ["Scheduled to join the Kolkata office on 11 January 2027.", "Role scope: execution of commodities and fixed-income trades in international markets.", "Risk management, market structure and quantitative analysis across asset classes.", "Research and development of trading strategies and algorithms; technical and fundamental market analysis."],
+      tech: ["Derivatives", "Risk Management", "Quantitative Analysis", "Trading Strategies"],
     },
     {
       id: "forage",
@@ -60,15 +54,15 @@ function Experience() {
         variants={container}
         initial="hidden"
         animate={isInView ? "show" : "hidden"}
-        className="w-full max-w-6xl mx-auto mt-6 grid md:grid-cols-2 gap-6 items-stretch"
+        className="w-full max-w-6xl mx-auto grid md:grid-cols-2 gap-6 items-stretch"
       >
         {experiences.map((exp) => (
           <motion.div
             key={exp.id}
             variants={cardVariant}
-            className={`h-full rounded-xl border p-6 flex flex-col gap-4 transition-all duration-300
-              hover:-translate-y-1 hover:shadow-xl
-              ${"border-neutral-800 bg-gradient-to-br from-neutral-900 to-neutral-800 hover:shadow-blue-500/10 hover:border-neutral-700"}`}
+            className={`experience-card h-full rounded-xl border p-6 flex flex-col gap-4 transition-all duration-300
+              hover:-translate-y-1 
+              ${"border-neutral-800 bg-neutral-900  hover:border-neutral-700"}`}
           >
             {/* HEADER */}
             <div>
@@ -106,7 +100,7 @@ function Experience() {
                 {exp.tech.map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs px-2.5 py-0.5 rounded-md bg-blue-600/15 text-blue-400 border border-blue-500/20"
+                    className="text-xs px-2.5 py-0.5 rounded-md bg-blue-950 text-blue-300 border border-blue-500/20"
                   >
                     {tech}
                   </span>

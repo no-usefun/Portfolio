@@ -26,14 +26,14 @@ export default function Contributions() {
         variants={container}
         initial="hidden"
         animate={isInView ? "show" : "hidden"}
-        className="w-full max-w-4xl mx-auto space-y-8"
+        className="contribution-stack w-full max-w-5xl mx-auto flex flex-col gap-4"
       >
         {/* 🔹 GITHUB ACTIVITY */}
         <motion.div
           variants={item}
-          className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 md:p-8"
+          className="github-panel bg-neutral-900 border border-neutral-800 rounded-2xl p-6 md:p-8"
         >
-          <div className="flex justify-between items-center mb-6">
+          <div className="flex justify-between items-center mb-3">
             <h3 className="text-lg font-semibold text-white">
               GitHub Activity
             </h3>
@@ -63,10 +63,10 @@ export default function Contributions() {
           variants={item}
           className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
-          <div className="h-[220px]">
+          <div className="coding-panel h-[220px]">
             <LeetCodeCard />
           </div>
-          <div className="h-[220px]">
+          <div className="coding-panel h-[220px]">
             <CodeChefCard />
           </div>
         </motion.div>

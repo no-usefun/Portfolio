@@ -1,48 +1,11 @@
 import SectionContainer from "../ui/SectionContainer";
 import ProjectCard from "../ui/ProjectCard";
-
 const otherProjects = [
-  {
-    title: "Crop Recommendation System",
-    description:
-      "Machine learning model recommending crops based on soil nutrients, temperature and rainfall data.",
-    tech: ["Python", "ML", "Scikit-learn"],
-    github: "https://github.com/no-usefun/Crop-Recommendation-System",
-    demo: "",
-  },
-  {
-    title: "Todo List App",
-    description:
-      "Simple task management app built with React demonstrating component-based architecture.",
-    tech: ["React", "JavaScript"],
-    github: "https://github.com/no-usefun/todoListApp",
-    demo: "https://todolistapp-67a4.onrender.com",
-  },
-  {
-    title: "Python Mini Games",
-    description:
-      "Small desktop games built with Tkinter including Tic-Tac-Toe and a word guessing game.",
-    tech: ["Python", "Tkinter"],
-    github: "https://github.com/no-usefun/small-projects",
-  },
-  {
-    title: "Portfolio Website",
-    description:
-      "Personal portfolio built with React and Tailwind featuring animated sections and project showcases.",
-    tech: ["React", "TypeScript", "Tailwind", "Framer Motion"],
-    github: "https://github.com/no-usefun/Portfolio",
-    demo: "https://no-usefun.github.io/Portfolio/",
-  },
+ {title:"Autonomous Portfolio Management System",description:"Deterministic multi-agent financial simulator for 50 client accounts over 24 months, with independent risk and compliance checks, execution and post-fill audits.",tech:["Python","Multi-agent Systems","Quantitative Finance"],github:"https://github.com/no-usefun/Autonomous-Portfolio-Management-System"},
+ {title:"OpenENV — Support Triage Benchmark",description:"Deterministic environment for evaluating agent routing, prioritization and SLA-aware actions across staged support tickets.",tech:["Python","FastAPI","OpenEnv"],github:"https://github.com/no-usefun/openENV"},
+ {title:"FarmAgriApp — SIH Frontend",description:"Cross-platform agricultural interface with crop recommendations, disease detection, weather and bilingual support.",tech:["React Native","Expo","TypeScript"],github:"https://github.com/no-usefun/SIH-PROJECT-FRONTEND"},
+ {title:"Portfolio Website",description:"Responsive developer portfolio with a procedural starfield, scroll-driven SVG thread and coding activity integrations.",tech:["React","TypeScript","SVG","Framer Motion"],github:"https://github.com/no-usefun/Portfolio",demo:"https://no-usefun.github.io/Portfolio/"}
 ];
-
-export default function OtherProjects() {
-  return (
-    <SectionContainer id="other-projects" title="Additional Projects">
-      <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6 mt-12">
-        {otherProjects.map((project, index) => (
-          <ProjectCard key={index} project={project} />
-        ))}
-      </div>
-    </SectionContainer>
-  );
+export default function OtherProjects(){
+ return <SectionContainer id="other-projects" title="Additional Projects"><div className="w-full max-w-6xl grid sm:grid-cols-2 lg:grid-cols-2 gap-5">{otherProjects.map(project=><ProjectCard key={project.title} project={project}/>)}</div></SectionContainer>;
 }
